@@ -1,0 +1,67 @@
+\section{Uniform lattice smoothing for common symbols}
+\label{app:lat}
+
+Pass to a subsequence on which each null category probability converges. Call the categories with a positive limit common and the others rare. Use one common category as reference. Let $F$ count the other $d$ common categories, coding all rare categories as zero for this vector, and let $R$ be the vector of rare counts. The constant $b>0$ below is a lower bound for the common null probabilities on this subsequence. We deliberately allow the kernels, including the shapes of the common bins, to change. When $d=0$ the conclusions for $F$ follow from Lemma~\ref{lem:lik} alone.
+
+\subsection{A uniform two-edge inequality}
+
+For a two-edge segment let $G_2$ be its endpoint and unordered increment record, and let $F_2,R_2$ be its two count vectors. For $d\ge1$ we claim
+\begin{equation}
+ \E_0\left[1-\left|\E_0(e^{\ii\theta^\top F_2}\mid G_2)\right|^2\right]
+     \ge c\|\theta\|^2,\qquad \theta\in[-\pi,\pi]^d ,
+ \label{eq:phase}
+\end{equation}
+where $c>0$ depends only on $b,d$ and the spectrum.
+
+Suppose instead that the left side is $o(\ell^2)$ along a sequence with $\ell=\norm\theta>0$. An individual phase $X$ takes values $1,e^{\ii\theta_1},\ldots,e^{\ii\theta_d}$. Define $f(y)=\E[X\mid S=y]$, $g(y)=f(y)/|f(y)|$ where nonzero, and $g=1$ elsewhere. Given the three frames the two private draws are independent. By conditioning on these frames the left side bounds $\E_0[1-|f(S)|^2]$ from above. Consequently $\E_0|X-g(S)|^2\le2\E_0(1-|f(S)|^2)=o(\ell^2)$, and $|g-1|\le2\ell$ since $|f-1|\le\ell$.
+
+Write the three frames as $a,b',c'$ and put $A=a+b', B=b'+c', D=a+c'-2b'$. The product $g(A)g(B)$ is within squared error $o(\ell^2)$ of a function of $G_2$, by the assumption and the preceding single-phase estimate. Swapping the two changes replaces $b'$ by $a+c'-b'$, hence $(A,B)$ by $(A+D,B+D)$, preserving $G_2$. On each fixed compact box the Gaussian density is bounded below. The swap is an invertible linear transformation, and the map from $(a,b',c')$ to $(A,B,D)$ has absolute determinant $4^2=16$. With $h_D(y)=g(y+D)/g(y)$, it follows that on every fixed bounded box
+\begin{equation}
+ \int |h_D(A)h_D(B)-1|^2\dd A\dd B\dd D=o(\ell^2).
+ \label{eq:dh}
+\end{equation}
+Substituting $B=A+D$ into this integral estimate would be invalid. Instead use another free vector $C$ and
+\[
+ |h_D(A)h_D(A+D)-1|
+ \le |h_D(A)h_D(C)-1|+|h_D(A+D)h_D(B)-1|+|h_D(C)h_D(B)-1|.
+\]
+Each term has squared integral $o(\ell^2)$ on boxes of $(A,B,C,D)$ by \eqref{eq:dh} and a full-rank change of variables. Integrate out the extra variables to get $\int |g(A+2D)-g(A)|^2\dd A\dd D=o(\ell^2)$ on bounded boxes. Changing to two free coordinates and using $|g-1|\le2\ell$ on the Gaussian tails gives $\E|X-X'|^2=o(\ell^2)$ for independent copies. But the pairs including the reference symbol alone contribute at least
+$2b^2\sum_j|1-e^{\ii\theta_j}|^2\ge8b^2\ell^2/\pi^2$.
+This proves \eqref{eq:phase}.
+
+The same inequality, with a possibly halved constant, holds under $P_t$ and when the conditioning is augmented with $R_2$ under either law. Indeed for $p_v$ the conditional probabilities of $F_2=v$, the expectation on the left is
+\begin{equation}
+             \sum_{v,w}\E[p_v p_w](1-\cos(\theta^\top(v-w))).
+ \label{eq:cos}
+\end{equation}
+There are boundedly many coefficients. The full three-frame laws converge in TV and the marking kernel is identical under the two laws at each $m$. For any label, the expected absolute difference of its conditional probabilities, integrated under the true record distribution, is bounded by twice the variation norm of the joint difference, by adding and subtracting the null conditional probability times the true record law. Thus the coefficients change by $o(1)$. Also, revealing $R_2$ changes a conditional probability by at most $2\PP(R_2\ne0)$ in $L^1$, by separating the common atom $R_2=0$. Every cosine factor is $O(\ell^2)$, proving the uniform assertion including frequencies approaching zero.
+
+\subsection{Conditional smoothing and inversion}
+
+Partition a path, or a segment with length comparable to $m$, into pairs of successive edges, leaving at most one singleton. Give the record of each such piece and optionally the rare counts of each piece. Denote this finer information by $\mathcal D$. Given it, the pieces are independent by the Markov property, since each shared endpoint is known. For each coefficient in \eqref{eq:cos}, the empirical average of $p_vp_w$ over the two-edge records concentrates about its expectation by \eqref{eq:row}, uniformly for our sequence of kernels. The variables are bounded, and the number of coefficients is fixed. Let $E_z$ be the event in $\mathcal D$ that the maximum absolute difference between these averages and their current expectations is at most $m^{-1/4}$. By Chebyshev and a union bound $P_z(E_z^c)=O_J(m^{-1/2})$. On $E_z$ these additive errors are small enough that the empirical analogue of \eqref{eq:phase} retains a fixed positive constant simultaneously for every $\theta$. This uses the $O(\ell^2)$ bound for each factor. Since $\sqrt{1-u}\le e^{-u/2}$, multiplication of conditional characteristic functions on this event gives
+\begin{equation}
+ \left|\E_z[e^{\ii\theta^\top F_{\rm seg}}\mid\mathcal D]\right|
+              \le e^{-c' m\norm\theta^2},\qquad \theta\in[-\pi,\pi]^d .
+ \label{eq:smooth}
+\end{equation}
+A singleton costs only a factor of modulus at most one. We need no local limit theorem for the unconditioned sum. In particular the record here is much finer than the usual endpoint conditioning in Markov local limit theory \citep{sarig}.
+
+First apply this to the full path with no revelation of rare counts. In $\nu_z$ from \eqref{eq:low} restrict separately to $E_z$ to form $\widetilde\nu_z$. Each new measure differs from its original by at most $P_z(E_z^c)$ in variation norm. The original and restricted functions of frequency are continuous in variation norm, since the count is bounded at each fixed $m$. By \eqref{eq:low} the restricted difference at $x/\sqrt m$ still tends to zero for each fixed $x$. The record $\G_m$ is a function of $\mathcal D$. After rescaling $x=\sqrt m\,\theta$, \eqref{eq:smooth} bounds the integrand by $2e^{-c'\norm x^2}$. Thus
+\[
+ \int_{[-\pi,\pi]^d}\norm{\widetilde\nu_t(\theta)-\widetilde\nu_0(\theta)}_{\rm var}\dd\theta
+                 =o(m^{-d/2}).
+\]
+Fourier inversion at each integer count yields the same order for the difference of restricted record measures, uniformly over counts. To see the uniformity, test by any bounded function of the record of modulus at most one, move the absolute value inside the integral and only then take the supremum. The centering phase has modulus one. The ball $\norm{F-m\mu_0}\le L\sqrt m$ contains $O_L(m^{d/2})$ lattice points. Outside it the two tails total $O(1/L^2)$ by the moment estimates. Restore the discarded events just once and let $L\to\infty$. We have proved
+\begin{equation}
+      \TV(\mathcal L_t(\G_m,F),\mathcal L_0(\G_m,F))\longrightarrow0.
+ \label{eq:common}
+\end{equation}
+
+Second, for either mode of the finer information and any $\eta_m\ge0$ tending to zero,
+\begin{equation}
+ \E_z\sup_{\substack{h\in\mathbb Z^d\\\norm h\le\eta_m\sqrt m}}
+ \TV(\mathcal L_z(F_{\rm seg}\mid\mathcal D),
+       \mathcal L_z(F_{\rm seg}+h\mid\mathcal D))\longrightarrow0 .
+ \label{eq:shift}
+\end{equation}
+Indeed \eqref{eq:smooth} and $|1-e^{\ii\theta^\top h}|\le\norm\theta\norm h$ yield an $O(\eta_m m^{-d/2})$ bound per lattice point on $E_z$. By conditional independence the trace of the conditional covariance is $O(m)$. Sum the pointwise bound on a ball of radius $L\sqrt m$ around the conditional mean and bound the outside by $O((L-\eta_m)^{-2})$. Take limits in the same order as above. Conditional mixing of probability laws and convexity of TV give \eqref{eq:shift} for any coarsening of $\mathcal D$ as well. In particular it holds for records of even-sized blocks and optionally their separate rare counts, with the segment endpoints taken at block boundaries.

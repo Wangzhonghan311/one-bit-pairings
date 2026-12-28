@@ -1,0 +1,76 @@
+\section{A single path and two ways to keep a bit}
+\label{sec:model}
+Fix $0<s<r^2<r<1$, put $\rho=(r,s)$ and $\Lambda=\diag(\rho)$. Generate $T=m+1$ frames by
+\[
+ Z_{i+1}=\Lambda Z_i+(I-\Lambda^2)^{1/2}\xi_{i+1},
+ \qquad Y_i=h(Z_i),
+\]
+where $Z_0,\xi_1,\ldots,\xi_m$ are independent standard Gaussian vectors in $\R^2$. The same measurable $h$ is used at all times, with $\E Y_i=0$ and $\E Y_iY_i^\top=I$. Write $M=\E Y_0 Z_0^\top$ and $K=\E Y_0Y_1^\top$. Our two risks are
+\begin{align*}
+ \delta&=\inf_W\E\norm{Z_0-WY_0}^2=2-\norm M_F^2,\\
+ L&=\inf_{D\ {\rm diagonal}}\E\norm{Y_1-DY_0}^2
+ =2-\textstyle\sum_j K_{jj}^2 .
+\end{align*}
+Set $L_0=2-r^2-s^2$. The hypotheses are
+\begin{align}
+ H_0&:\ h(z)=Qz\ \text{a.e. for some } Q\in O(2),\notag\\
+ H_1&:\ \delta\ge\eps,\quad L\le L_0 . \label{eq:hyp}
+\end{align}
+The null includes every rotation, even those increasing $L$. Only the alternative has a prediction constraint.
+
+\paragraph{Observation.}
+For every $0\le i<m$ form $D_i=Y_i-Y_{i+1}$ and $S_i=Y_i+Y_{i+1}$ on site. Independently draw a vector $v$ uniformly on the unit ball and $a$ uniformly on $[-1,1]$. Reuse this public probe throughout the path. With $f_z(x)=\exp(-(x-z)^2/2)$, draw conditionally independent bits
+\[
+ A_i\mid Y_{0:m},v,a\ \sim\ \mathrm{Bernoulli}(f_a(v^\top S_i)).
+\]
+The receiver knows $(v,a)$ and gets either
+\begin{align*}
+ \cA&=\mset{(D_i,A_i)}_{i=0}^{m-1},\\
+ \cB&=\big(\mset{D_i}_{i=0}^{m-1},\,\textstyle\sum_i A_i\big).
+\end{align*}
+Double braces denote a multiset. A separate uniform shuffle of the bits is equivalent to the count, since given the count one can simulate that shuffle. Both receivers get all exact signed changes. Neither gets times, $Z$, $h$, $Q$, $K$, $L$, or any other summary. We also compare with the entire ordered sequence of output pairs, equivalently $Y_{0:m}$.
+
+\paragraph{Quantifiers.}
+Fix $0<\alpha,\beta$ with $\alpha+\beta<1$. For an observation $\mathcal E$, let $N_{\mathcal E}(\eps)$ be the smallest $T$ admitting a test with worst-case size at most $\alpha$ and worst-case miss probability at most $\beta$. The spectrum is known unless stated otherwise. Encoders may depend on $\eps$, $T$ and the test design, but are fixed before any probes, path or random coins are drawn. Errors average over all these draws. Constants below may depend on the fixed spectrum and error targets.
+
+Set $c_+=(1+s)/(1+r)$ and define
+\begin{equation}
+ \HH_j(c)=r^2-r^j s+j c^2s(s-r^j).
+ \label{eq:HH}
+\end{equation}
+Call a spectrum \emph{hard} if some even $j\ge2$ has $\HH_j(c_+)\le0$. This is a finite check since $r^j\le s$ gives strict positivity. For example, $(.99,.8)$ is hard already at $j=2$, with $\HH_2(c_+)\simeq-0.03974$.
+
+\begin{theorem}[Cost of losing the pairing]\label{thm:main}
+As $\eps\downarrow0$, the full path and $\cA$ both require $\Theta(\eps^{-1})$ frames. The paired test can be chosen without knowing $r,s$. For the count,
+\[
+ N_{\cB}(\eps)=
+ \begin{cases}
+ \Theta(\eps^{-2}) &\text{on hard spectra},\\
+ \Theta(\eps^{-1}) &\text{otherwise}.
+ \end{cases}
+\]
+For each fixed integer $J$, the quadratic lower bound holds uniformly over all histograms of the sums with at most $J$ categories, even with both endpoints labeled. The marking kernel may depend on $T$, $\eps$ and an independent public probe. Conditional on these, every edge uses the same kernel of its sum, with independent private coins. The hard encoders can be smooth diffeomorphisms with $L=L_0$, $\eps\le\delta\le2\eps$ and $\norm{Dh-I}_\infty\to0$.
+\end{theorem}
+
+\input{figures/phase}
+The constant may depend on $J$. The matching upper bound uses the specified bit, so on a hard spectrum it also gives the optimal rate over all such rules for $J\ge2$. The extra labels specify the two endpoint values, without their incident change indices. Allowing the logger to compute a joint statistic before erasing the matches also changes the experiment.
+
+\begin{theorem}[Gaussian marginal]\label{thm:strict}
+If $Y_0\sim\N(0,I)$ is promised under the alternative, $\cB$ takes $O(\eps^{-1})$ frames. If $\HH_j(1)<0$ for some even $j$, the full path, $\cA$ and $\cB$ all require $\Theta(\eps^{-1})$ frames in this class. This includes every hard spectrum.
+\end{theorem}
+
+Here Gaussianity concerns a single full vector. It does not assert Gaussianity of two frames together. Since $r^j>s$ on any witnessing block and $c_+<1$, $\HH_j(1)<\HH_j(c_+)\le0$. The upper bounds for $\cA$, for $\cB$ at the quadratic rate and for Gaussian marginals at the linear rate extend to any fixed dimension, including repeated correlations (Appendix~\ref{app:dim}). The spectral classification is bivariate. Higher degrees can determine the rate.
+
+\begin{corollary}[Shape of the hard set]\label{cor:curve}
+For each $s\in(0,1)$, hardness is equivalent to $r\ge R(s)$ for a continuous boundary $\sqrt s<R(s)<1$. It satisfies
+\[
+ 1-R(s)\sim
+ \begin{cases}
+ s/(4e)& s\to0,\\
+ (1-s)/4& s\to1.
+ \end{cases}
+\]
+At the boundary any witnessing degree satisfies $js\to4e$ as $s\to0$.
+\end{corollary}
+
+At $(.99,.2)$ both degrees two and four have positive cost, while degree 60 has negative cost. The minimizing even degree can be found by a binary search on first differences (Appendix~\ref{app:curve}). Figure~\ref{fig:phase} shows the boundary.

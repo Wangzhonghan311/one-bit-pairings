@@ -1,0 +1,18 @@
+\subsection{A counter with access to both inputs}
+\label{sec:joint}
+
+Does the receiver actually need to store the matches? Suppose the logger can use the change when generating a mark. Given $A_i=1$, keep this success with probability $C_i$, using fresh independent coins on different edges. Otherwise record zero. Call the resulting bit $B_i$. Send only $\sum_i B_i$ and the same unordered increments, with both probes public. Even the original bit count is discarded.
+
+\begin{proposition}[One joint count]\label{prop:joint}
+This modified observation requires $\Theta(\eps^{-1})$ frames on every spectrum of Section~\ref{sec:model}. The test needs neither spectrum nor axes. The two-fit rule for the original count can also dispense with the spectrum when all even costs are positive or the marginal is Gaussian. These guarantees are pointwise in the spectrum.
+\end{proposition}
+
+For the joint count, use $\net R$ and
+\[
+ \widehat U_\times=\bar B-G(v^\top\widehat V_S v,a)\bar C .
+\]
+The conditional success probability is the product of the two kernels. A vanishing first variation of this residual, evaluated at $w=0$, first forces the sum variation to vanish. The remaining variation at arbitrary $w$ is exactly the covariance variation used for the paired rule. To choose a level threshold without the spectrum, a one-sided estimate from the smallest sample eigenvalue of the changes suffices (Appendix~\ref{app:joint}). The quadratic count rule still uses $r+s$.
+
+Public random projections and joint indicators are also used for independence testing of discrete data under local privacy \citep[full version, Algorithm 8]{acharya}. Here the exact changes supply the marginal information needed to interpret a single joint count. There is no privacy guarantee.
+
+Both counters have $m+1$ possible values. What changes is the use of the match at acquisition. The lower bound in Theorem~\ref{thm:main} applies to the original sum-only kernel and allows arbitrary redesigns within that class. The modified bit depends on both inputs. The synthetic comparisons below use the original bits throughout.

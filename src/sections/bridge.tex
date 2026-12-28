@@ -1,0 +1,90 @@
+\section{Local density bounds and Gaussian bridges}
+\label{app:bridge}
+
+\subsection{Uniformity with a growing cutoff}
+For each final $t$, fix the field $V$ and all the choices from Appendix~\ref{app:construct}. Use $P_\sigma$ for the path law of $g_\sigma(Z)$, $|\sigma|\le t$. It is a reversible Markov chain by invertibility. Denote the marginal density ratio to $P_0$ by $\psi_\sigma$ and the $k$-step transition ratio by $l_\sigma^{(k)}=p_\sigma^{(k)}/p_0^{(k)}$, writing $l_\sigma=l_\sigma^{(1)}$. Constants may depend on the fixed polynomial orders, spectrum, cutoff shape and indicated moment orders. They will be independent of $c,t,m,k$.
+
+Let $F_\sigma=g_\sigma^{-1}$ and $d_\sigma=F_\sigma-\id$. Injectivity implies $F_\sigma=\id$ outside radius $2R$. The inverse relation gives
+\[
+ \norm{d_\sigma}_\infty+\norm{DF_\sigma-I}_\infty\le Ct(1+2R)^l=o(1).
+\]
+All fixed-order mixed spatial and parameter derivatives of $F_\sigma$ have a uniform polynomial envelope. Indeed differentiate $F_\sigma+\sigma V(F_\sigma)=\id$. The highest derivative is multiplied by $I+\sigma DV(F_\sigma)$ with bounded inverse. Every remaining factor is covered by induction, using $1+\norm{F_\sigma(y)}\le2(1+\norm y)$.
+
+Set $\eta_t=t(1+2R)^{l+1}=o(1)$. With $e=z-\Lambda^k y$, $A=(I-\Lambda^{2k})^{-1}$ and $d=d_\sigma(z)-\Lambda^k d_\sigma(y)$,
+\begin{align}
+ \log l_\sigma^{(k)}(y,z)&=-e^\top A d-\tfrac12d^\top A d+\log|\det DF_\sigma(z)|,\notag\\
+ |\log l_\sigma^{(k)}(y,z)|&\le C\eta_t(1+\norm e),\qquad
+ |\log\psi_\sigma(y)|\le C\eta_t . \label{eq:log}
+\end{align}
+The marginal bound uses $\norm y\le2R$ where the map changes. Logarithmic derivatives of fixed orders have uniform polynomial bounds, also in $k$ since $\norm A_\op\le(1-r^2)^{-1}$. For some fixed $p$ we obtain
+\begin{align}
+ \tfrac12\le\psi_t\le2,\quad |\psi_t(y)-1|&\le Ct(1+\norm y)^p,\notag\\
+ |l_t(y,z)-1|&\le Ct(1+\norm y+\norm z)^p e^{C\eta_t(1+\norm{z-\Lambda y})}. \label{eq:lt}
+\end{align}
+Here we used the mean value theorem. In particular, with $s_f=\partial_\sigma\log l_\sigma|_0$, one has
+\begin{equation}
+ \norm{\psi_t-1}_{2,0}\le Ct,\quad
+ \norm{l_t-1-ts_f}_{2,0}\le Ct^2,\quad
+ b(y):=\int p_0(y,z)(l_t(y,z)-1)^2\dd z\le Ct^2(1+\norm y)^{2p}.
+ \label{eq:single}
+\end{equation}
+The subscript $2,0$ denotes the $L^2(P_0)$ norm on the relevant record. These bounds follow by integrating the innovation $z-\Lambda y$, an independent centered Gaussian under $P_0$. For the second bound use the integral Taylor remainder with the second parameter derivative of the ratio. For any fixed path length the product of the ratios similarly has a second-order remainder in $L^2$ with a length-dependent constant. On paths of fixed length with maximum norm at most $\sqrt{B\log(1/t)}$ it is uniformly $1+o(1)$ by \eqref{eq:log}. Choose $B=16$. The bivariate Gaussian radial tail is $t^{B/2}$ and its perturbed counterpart is at most $t^{B/2+o(1)}$. Thus for each fixed length the exceptional probability is $o(t^4)$ under both laws, since $\norm{g_t-\id}_\infty=o(1)$.
+
+\subsection{Projecting the two-frame score onto a sum}
+\label{app:sum}
+Let $X=(Z_0,Z_1)$ with precision $P_*$ and set $V_*=(V(Z_0),V(Z_1))$. The joint score is $S_V=(P_* X)^\top V_*-\divg V_*$. Its $L^2(P_0)$ difference from the score for $W_{c_+}$ is $O(t)$ by \eqref{eq:tail}, Gaussian regression and $|c-c_+|\le t$. The latter polynomial only defines a score here. It need not generate a global inverse. For each of its two blocks,
+\[
+ \divg\big(\varphi(I+\Lambda)^{-1}w_{j,c_+}\big)=0
+\]
+by the Hermite derivative identity and the definition of $c_+$. With $w=W_{c_+}$, integration by parts in the four input variables gives
+\[
+ \E_0[S_w e^{\ii\omega^\top(Z_0+Z_1)}]
+ =2\ii\omega^\top\E_0[w(Z_0)e^{\ii\omega^\top(Z_0+Z_1)}]
+ =2\ii e^{-\omega^\top(I-\Lambda^2)\omega/2}
+ \omega^\top\E_0[w(Z_0)e^{\ii\omega^\top(I+\Lambda)Z_0}]=0.
+\]
+The last equality follows by the displayed divergence identity with frequency $(I+\Lambda)\omega$. Fourier uniqueness gives zero projection onto the sum. Using the two-frame $L^2$ Taylor bound we conclude
+\begin{equation}
+ \left\|\frac{dP_t|_{S_0}}{dP_0|_{S_0}}-1\right\|_{2,0}\le Ct^2,\qquad
+ |p_t-p_0|\le Ct^2\sqrt{p_0}
+ \label{eq:pdrift}
+\end{equation}
+for any single category of null probability $p_0$ and perturbed probability $p_t$. The second claim uses Cauchy--Schwarz and that the marking probability lies in $[0,1]$. No smoothness of the kernel is needed. The projection of the score onto $D_0$ is exactly zero because $(Z_0,Z_1)\mapsto(-Z_1,-Z_0)$ preserves the change and negates the score.
+
+\subsection{Independent rows as a comparison}
+\label{app:iid}
+
+Take independent copies of an adjacent pair and fix a finite kernel with all retained null category probabilities positive. Denote the auxiliary one-row joint law of change and symbol by $P$ and the product of its margins by $Q$. By the two marginal estimates just proved, $\chi^2(Q\Vert P_{\rm null})=O(t^4)$, since the null has independent margins. The full one-row law converges in variation to the null. If the minimum null symbol probability is $b>0$, the conditional probabilities $p_a(d)$ and marginal probabilities $p_a$ under $P$ satisfy
+\[
+ \chi^2(P\Vert Q)=\sum_a\int \frac{(p_a(d)-p_a)^2}{p_a}\dd P_D(d)
+      \le(4/b)\TV(P,Q)=o(1).
+\]
+For the singular values of the one-row likelihood kernel, $\lambda_0=1$ and $\sum_{i\ge1}\lambda_i^2=\chi^2(P\Vert Q)$. After uniformly permuting one column, \citet[Theorem 1 and Corollary 1]{jiao} give the second moment relative to $Q^{\otimes m}$ as
+\[
+ [x^m]\frac1{1-x}\prod_{i\ge1}\frac1{1-x\lambda_i^2}
+ \le\prod_{i\ge1}(1-\lambda_i^2)^{-1}=1+o(1).
+\]
+For $mt^4\to0$ this proves vanishing TV in the independent-row comparison. In contrast, for the chain the event $\norm{\sum_iD_i}\le m^{1/4}$ has null probability tending to one and independent-row null probability tending to zero. No transfer from the latter experiment is used below.
+
+\subsection{Bridge moments}
+\label{app:bri}
+Define $b_0(y)=\partial_\sigma\log\psi_\sigma(y)|_0$ and
+\[
+ s_*(y,z)=s_f(y,z)+\tfrac12(b_0(y)-b_0(z)),\qquad
+ T_{ab}=\sum_{i=a}^{b-1}s_*(Y_i,Y_{i+1}),\qquad
+ \mathcal I=\E_0 s_f^2.
+\]
+The forward score has conditional mean zero given its starting vertex. Detailed balance makes $s_*$ symmetric in its two arguments. Both scores change sign under simultaneous negation, since $g_{-\sigma}(y)=-g_\sigma(-y)$. The endpoint correction in $T_{ab}$ has uniformly bounded Gaussian moments of every fixed order.
+
+Condition on up to four distinct anchor values $y$, including the endpoints of the intervals in each formula, all within a span of at most a fixed multiple of $n$. Write $\mathcal P(y)$ for a generic polynomial bound $C(1+\norm y)^C$ with fixed exponents. Under $P_0$, for $2\le p'<\infty$ fixed,
+\begin{align}
+ |\E_0[T_{ab}\mid y]|&\le\mathcal P(y),\notag\\
+ \E_0[T_{ab}T_{cd}\mid y]&=|[a,b)\cap[c,d)|\,\mathcal I+O(\mathcal P(y)),\label{eq:bridge}\\
+ \norm{T_{ab}}_{p'\mid y}+
+ \left\|\sum_{i=a}^b Y_i\right\|_{p'\mid y}&\le C_{p'}\sqrt n\,\mathcal P(y).\notag
+\end{align}
+Here intervals of edges are half open. To prove the first two bounds, cut at the anchors. The bridges are conditionally independent. On a length $k$ bridge the derivative of the transition density divided by that density at zero is the conditional mean of the forward score sum. The second derivative divided by the density is the conditional mean of the squared sum plus the sum of the second log derivatives. For each fixed $k$ the exchanges of integration and differentiation are valid by \eqref{eq:log}. Products and their first two derivatives are bounded by polynomials times $\exp(C\eta_t\sum_i(1+\norm{Y_{i+1}-\Lambda Y_i}))$, integrable against the Gaussian bridge. The bounds on the resulting $k$-step derivatives at zero are uniform in $k$.
+
+The stationary mean of a one-edge second log derivative is $-\mathcal I$ by normalization. On the bridge the sum of deviations from this stationary mean is $O(\mathcal P(y))$. In a coordinate of correlation $\rho$ the coefficient of the left endpoint at step $i$ in the conditional mean is $\rho^i(1-\rho^{2(k-i)})/(1-\rho^{2k})$, with the reflected formula at the right. Couple the conditional chain to the stationary chain by changing just these linear regressions to use the prescribed values. A mean value bound using polynomially bounded spatial derivatives and Gaussian moments then gives a summable geometric bound from either end. This proves the second moment formula on a single bridge. Cross terms between bridges use only conditional means. Adding back the telescoping endpoint corrections proves the first two statements.
+
+For the last bound use the Gaussian gradient inequality $\norm{f-\E f}_{p'}\le C_{p'}\|\norm{\nabla f}\|_{p'}$ for a standard Gaussian. It follows by integrating from $G$ to an independent $G'$ along $\cos\theta\,G+\sin\theta\,G'$, whose derivative is independent of its value, then applying Jensen and Minkowski. Conditional covariance has bounded operator norm by the path bound. Each vertex enters at most two edges, whose gradients have bounded conditional moments up to $\mathcal P(y)$. Summing squared gradient norms proves the desired $\sqrt n$ bound. The conditional mean of the vertex sum is bounded by the same geometric regressions.

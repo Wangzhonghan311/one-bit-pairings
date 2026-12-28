@@ -1,0 +1,79 @@
+\section{Reversal and the projected score}
+\label{app:rev}
+
+\begin{lemma}\label{lem:score}
+For the frozen fields of Appendix~\ref{app:construct},
+$\|\E_0[S^f_{0:m}\mid\G_m]\|_{2,0}\le C m^{1/6}$, where $S^f_{0:m}$ is the sum of the forward scores.
+\end{lemma}
+\begin{proof}
+It suffices to use $T_{0m}$ of Appendix~\ref{app:bri}, as the correction has bounded $L^2$ norm. Use two disjoint ordered windows of consecutive integer times. Their sizes and every cross-window distance are between $c_1n$ and $C_1n$ for fixed positive constants. Denote the uniform average over endpoint choices $a,b$ from the two windows by $\operatorname{av}$. Set
+\[
+ d_{ab}=Y_a+Y_b,\quad w_{ab}=\ind_{\{\norm{d_{ab}}\le\eta\}}/\PP(\norm{G+G'}\le\eta),
+ \qquad 0<\eta\le n^{-1/2},
+\]
+where $G,G'$ are independent standard bivariate normals. This denominator is of order $\eta^2$. We use $\eta$ only at parameter zero. Write $w,w'$ for two candidate pairs and $y$ for all distinct anchor values. We have
+\begin{align}
+ |\E_0[(w-1)(w'-1)]|&\le C(r^{|a-a'|}+r^{|b-b'|}+r^{c_1n})
+ &&\text{if }(a,b)\ne(a',b'),\notag\\
+ \E_0[(1+w)(1+w')\mathcal P(y)]&\le C(1+\eta^{-2}\ind_{\{(a,b)=(a',b')\}}).
+ \label{eq:anc}
+\end{align}
+For four different times, interpolate the anchor covariance to the identity. All its eigenvalues and their reciprocals stay bounded by the path spectrum bound. Differentiating the density along this line bounds the density difference by a Gaussian envelope times the sum of the correlations in the first line. Under independent anchors the centered product has mean zero. Integrating the two small balls costs $O(\eta^4)$, canceling the denominators. For a shared anchor, fix it first and integrate the two others, still paying two ball volumes. The first bound then needs only a constant. For identical pairs we have only one ball. These arguments allow any fixed polynomial factor in the second line.
+
+In the squared norm of the average of $(1-w)T_{ab}$, condition on the anchors and use \eqref{eq:bridge}. Overlap length is at most $C_1 n$, and the fraction of pairs sharing one or both anchors is respectively $O(1/n)$ and $O(1/n^2)$. Averaging either geometric term in \eqref{eq:anc} costs $O(1/n)$. Thus
+\begin{equation}
+ \|\operatorname{av}(1-w_{ab})T_{ab}\|_2\le C(1+n^{-1/2}\eta^{-1}).
+ \label{eq:wcost}
+\end{equation}
+
+\paragraph{An exact involution.}
+Write $d=d_{ab}$. Let $\mathcal R$ replace $Y_i$ by $d-Y_{a+b-i}$ on $[a,b]$ only. It fixes both endpoints, reverses the list of signed increments there and has absolute Jacobian one. Let $u$ be the log ratio of the null path density after transformation to the density before. Put
+\[
+ W=(I-\Lambda)[2(I+\Lambda)]^{-1},\qquad
+ C_{ab}=W\sum_{i=a}^{b-1}(Y_i+Y_{i+1}),\qquad
+ u=d^\top C_{ab}-(b-a)d^\top Wd .
+\]
+Indeed the symmetrized one-coordinate transition log density has quadratic term
+$-[(1+\rho^2)(x^2+y^2)-4\rho xy]/[4(1-\rho^2)]$.
+Substitute $(d-y,d-x)$ and note the endpoint terms telescope. With $H=2e^u/(1+e^u)$, the measure $H\dd P_0$ is invariant under the involution. Testing against any bounded $\G_m$-measurable function shows that the conditional projection of $w_{ab}T_{ab}$ equals that of $w_{ab}F_{ab}$, where
+\[
+ F_{ab}=(1-H)T_{ab}+\tfrac12 H(T_{ab}+T_{ab}\circ\mathcal R).
+\]
+All terms are square integrable for fixed $n,\eta$. On the support of the weight the transformed values have norm at most one plus the norm of the reflected value. Thus the identity extends to square-integrable tests.
+
+\paragraph{Expansion and cancellation.}
+Let
+\[
+ B_{ab}=\sum_{i=a}^{b-1}(\nabla_1+\nabla_2)s_*(-Y_{i+1},-Y_i),
+ \quad A_{ab}=\tfrac12(B_{ab}-C_{ab}T_{ab}).
+\]
+For anchors $y$ containing the two endpoints, \eqref{eq:bridge} bounds $\norm{C_{ab}}_{p'\mid y}$ and $\norm{T_{ab}}_{p'\mid y}$ by $C_{p'}\sqrt n\,\mathcal P(y)$, while $\norm{B_{ab}}_{p'\mid y}\le C_{p'}n\mathcal P(y)$ by summation. On $\norm d\le\eta$,
+\begin{equation}
+ F_{ab}=d^\top A_{ab}+R_{ab},\qquad
+ \norm{R_{ab}}_{2\mid y}\le C n^{3/2}\eta^2\mathcal P(y).
+ \label{eq:remainder}
+\end{equation}
+In fact $H=1+u/2+O(u^2)$ by a globally bounded second derivative. Symmetry and oddness cancel the constant term of $T_{ab}+T_{ab}\circ\mathcal R$, leaving $d^\top B_{ab}$ up to an $L^{p'}$ error bounded by $C_{p'} n\eta^2\mathcal P(y)$. Polynomial spatial derivative bounds through the second derivative of $s_*$ suffice. We have $\norm u_{p'\mid y}\le C_{p'}\sqrt n\,\eta\mathcal P(y)$ since $\sqrt n\,\eta\le1$. Conditional H\"older controls the products $u^2 T_{ab}$, $n\eta^2 T_{ab}$ and $u\,d^\top B_{ab}$ by the right side of \eqref{eq:remainder} in $L^2$. Using \eqref{eq:anc} on two pairs gives
+\begin{equation}
+ \|\operatorname{av} w_{ab}R_{ab}\|_2\le C n^{3/2}\eta^2(1+1/(n\eta)).
+ \label{eq:rescost}
+\end{equation}
+
+For two candidates, $\|\E_0[A_{ab} A_{a'b'}^\top\mid y]\|\le Cn^2\mathcal P(y)$. When all four anchors differ, each first derivative with respect to their \emph{values} obeys the same bound. To verify this, hold the conditional Gaussian residual fixed and differentiate the regression mean. For any one anchor the sum of the absolute values of these derivatives over the window is bounded, by geometric regression and the bounded inverse anchor covariance. The derivatives of $T,B,C$ then have conditional $L^{p'}$ norm at most $C_{p'}\mathcal P(y)$. For $B$ this uses spatial derivatives through order three of $V$. Product differentiation, conditional H\"older and polynomial domination at finite length justify the claimed estimate.
+
+Multiply the conditional matrix by the four-anchor density and call it $M$. Change variables to $(Y_a,d,Y_{a'},d')$ with unit absolute Jacobian. In $d^\top M(d,d')d'$ the term with $M(0,d')$ integrates to zero over the first centered ball. The derivative bound times the Gaussian envelope gives
+\[
+ |\E_0[w w' d^\top A_{ab} A_{a'b'}^\top d']|\le C n^2\eta^3 .
+\]
+The other free endpoints have an integrable Gaussian envelope and both ball volumes cancel the weight denominators. With one shared anchor use $Cn^2\eta^2$ without cancellation, and for identical pairs use $Cn^2$. Multiplying by the fractions of these pairs and taking a square root yields
+\begin{equation}
+ \|\operatorname{av} w_{ab}d_{ab}^\top A_{ab}\|_2
+ \le C(n\eta^{3/2}+\sqrt n\,\eta+1).
+ \label{eq:lincost}
+\end{equation}
+Cancellation is applied to the conditional moment and density, never to the receiver's test. Projecting, using contraction and setting $\eta=n^{-2/3}$ in \eqref{eq:wcost}, \eqref{eq:rescost} and \eqref{eq:lincost}, gives
+$\|\E_0[\operatorname{av}T_{ab}\mid\G_m]\|_2\le C n^{1/6}$.
+
+\paragraph{Covering the path.}
+For every dyadic $n=2^j\le m/4$ take the left window $[n,n+\lfloor n/4\rfloor]$ of integer times and its reflection about $m/2$. Add singleton windows $\{0\},\{m\}$ and order them from left to right. Choose one point uniformly and independently in each window. The scores between successive points sum to the full score on every path. Averaging these choices gives exactly the averages just bounded. Adjacent windows use the smaller scale, with scale one at the ends. The two central windows have scale $n$ satisfying $4n\le m<8n$. Sizes and cross-distances obey the required fixed comparisons. The triangle inequality and $\sum_{2^j\le m}2^{j/6}=O(m^{1/6})$ finish the proof. For $m<4$ use a constant bound.
+\end{proof}

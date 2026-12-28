@@ -1,0 +1,35 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.1\columnwidth,y=.49cm,font=\footnotesize]
+ \definecolor{prior}{RGB}{0,97,104}
+ \definecolor{target}{RGB}{172,70,6}
+ \definecolor{later}{RGB}{67,72,92}
+ \foreach \x/\j in {0/0,1/1,2/2,3/3,4/4,5/5,6/6,7/7,8/8}{
+   \ifnum\j<4\def\cc{prior}\else\ifnum\j=4\def\cc{target}\else\def\cc{later}\fi\fi
+   \fill[\cc!12] (\x+.035,1.11) rectangle (\x+.965,1.99);
+   \node[text=\cc] at (\x+.5,1.55) {$D_{\j}$};
+ }
+ \foreach \x/\j in {0/0,1/6,2/5,3/4,4/3,5/2,6/1,7/7,8/8}{
+   \ifnum\j<4\def\cc{prior}\else\ifnum\j=4\def\cc{target}\else\def\cc{later}\fi\fi
+   \fill[\cc!12] (\x+.035,-.49) rectangle (\x+.965,.39);
+   \node[text=\cc] at (\x+.5,-.05) {$D_{\j}$};
+ }
+ \draw[prior,thin] (.05,2.18)--(3.95,2.18);
+ \draw[later,thin] (5.05,2.18)--(8.95,2.18);
+ \node[prior] at (2,2.64) {Prefix};
+ \node[target] at (4.5,2.64) {Target};
+ \node[later] at (7,2.64) {Suffix};
+ \draw[black!65,thin,dashed] (1,2.04)--(1,-.55);
+ \draw[black!65,thin,dashed] (7,2.04)--(7,-.55);
+ \draw[->,prior,line width=.6pt] (1.5,1.06)--(6.5,.44);
+ \draw[->,later,line width=.6pt] (6.5,1.06)--(1.5,.44);
+ \draw[->,target,line width=.6pt] (4.5,1.06)--(3.5,.44);
+ \node[prior] at (.50,-.97) {P};
+ \node[later] at (2,-.97) {Q Q};
+ \node[target] at (3.5,-.97) {E};
+ \node[prior] at (5.5,-.97) {P P P};
+ \node[later] at (8,-.97) {Q Q};
+\end{tikzpicture}
+\caption{Reversing positions 1 through 6 preserves the increment bag and the two endpoints. Label the original prefix P, target E and suffix Q. Among orders with the same target at position 4 and the same prefix set, the new leading P run and the new position of E reveal both cuts. This makes the reversal images disjoint within each class. Positions start at zero.}
+\label{fig:reverse}
+\end{figure}

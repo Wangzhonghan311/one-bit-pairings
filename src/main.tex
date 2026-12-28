@@ -1,0 +1,88 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs,tikz}
+\usepackage[hyperfootnotes=false]{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2027}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bkt}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\mset}[1]{\{\!\{#1\}\!\}}
+\newcommand{\net}[1]{\widehat{#1}}
+\newcommand{\seq}{\mathrel{\sim}}
+\icmltitlerunning{The Cost of Shuffling One Bit per Increment in a Gaussian Time Series}
+\begin{document}
+\twocolumn[
+\icmltitle{The Cost of Shuffling One Bit per Increment in a Gaussian Time Series}
+\begin{icmlauthorlist}
+\icmlauthor{Zhonghan Wang}{ind}
+\end{icmlauthorlist}
+\icmlaffiliation{ind}{Independent Researcher}
+\expandafter\gdef\csname icmlcorrespondingauthor@text\endcsname{\href{https://orcid.org/0009-0005-0318-3804}{Zhonghan Wang (ORCID)}}
+\icmlkeywords{hypothesis testing, representation learning, shuffled data, Markov chains}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\hypersetup{pdfauthor={Zhonghan Wang},pdfsubject={Preprint}}
+
+\input{sections/intro}
+\input{sections/model}
+\input{sections/upper}
+\input{sections/joint}
+\input{sections/lower}
+\input{sections/practice}
+\input{sections/disclosure}
+\bibliography{references}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\onecolumn
+\input{sections/rigidity}
+\input{sections/derivatives}
+\input{sections/boundary}
+\input{sections/tests}
+\input{sections/fields}
+\input{sections/bridge}
+\input{sections/reversal}
+\input{sections/likelihood}
+\input{sections/moments}
+\input{sections/lattice}
+\input{sections/rare}
+\input{sections/poisson}
+\input{sections/recover}
+\input{sections/dimension}
+\input{sections/experiment}
+\end{document}

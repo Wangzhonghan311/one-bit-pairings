@@ -1,0 +1,48 @@
+\section{Upper bounds in any fixed dimension}\label{app:dim}
+Replace 2 by fixed $d$ in the model and losses. Let the coordinates be independent with $1>r=\rho_1\ge\cdots\ge\rho_d=q_*>0$ and sample the projection vectors uniformly in the $d$-dimensional unit ball. No distinctness or gap between successive correlations is required.
+
+\begin{proposition}\label{prop:dim}
+For each such spectrum, $\cA$ admits a spectrum-free $O(\eps^{-1})$ rule. With known spectrum, $\cB$ admits an $O(\eps^{-2})$ rule under whitening and an $O(\eps^{-1})$ rule for Gaussian marginals. Constants can depend on the dimension and the spectrum.
+\end{proposition}
+\begin{proof}
+The arguments for \eqref{eq:loss}, Lemma~\ref{lem:far}, \eqref{eq:quad} and \eqref{eq:slots} apply verbatim with $q_*$ in place of $s$ as the minimum correlation. In particular \eqref{eq:slots} uses only three occupied slots counted with multiplicity. The paired threshold is unchanged. For the count, replace 7 in \eqref{eq:thresholds} by $1+\sqrt{G_d}$ where $G_d=4d(d+2)\ge\E_0\norm D^4$. The proof of \eqref{eq:plug} still applies.
+
+\paragraph{Gaussian marginal.}
+For each $\gamma$ from the slot argument let $P=\prod_i\rho_i^{\gamma_i}$. Its contribution to $\QQ(u)$ divided by $\gamma!$ is
+\begin{equation}
+ \sum_{i:\gamma_i>0}(\rho_i^2-P)\,g_i^2/\gamma_i.
+ \label{eq:group}
+\end{equation}
+The marginal Gaussian identity and a first-order miss of the sum fit give $\sum_i g_i=0$ and $\sum_i g_i/(1+\rho_i)=0$. With $b(x)=(1-x)/(1+x)$ these imply $\sum_i b(\rho_i)g_i=0$. We show that \eqref{eq:group} is positive on every nonzero vector in this last hyperplane.
+
+At most one occupied coordinate can have $\rho_i^2\le P$, since the product of two occupied correlations is strictly larger than $P$ when $|\gamma|\ge3$. If all coefficients are nonnegative, the constraint excludes support on a single zero. Otherwise the unique negative coordinate $k$ has $\gamma_k=1$. Put $q=\rho_k$ and $p=P/q>q$. All other occupied $\rho_i$ are at least $p$. For $a,c\in(0,1)$,
+\[
+ b(ac)\ge c\,b(a)+a\,b(c).
+\]
+In fact divide $1-ac=(1-a)+a(1-c)$ by $1+ac$ and compare the two terms separately. Iterating with multiplicity gives
+\[
+ p^2\sum_{i\ne k}\gamma_i b(\rho_i)^2/\rho_i^2
+ \le\left(\sum_{i\ne k}\gamma_i(p/\rho_i)b(\rho_i)\right)^2
+ \le b(p)^2<b(q)^2 .
+\]
+For $A_*=\sum_{i\ne k,\ \gamma_i>0}\rho_i^2 g_i^2/\gamma_i$, the constraint and Cauchy--Schwarz yield
+$g_k^2\le A_* b(p)^2/(p^2 b(q)^2)$. The magnitude of the negative term is at most
+$(q/p)(1-q/p)b(p)^2 A_*/b(q)^2$. The positive terms contribute at least $(1-q/p)A_*$. Since $A_*>0$ for a nonzero constrained vector, the assertion follows. Summing contradicts \eqref{eq:quad}.
+
+\paragraph{General whitening.}
+With $\zeta=\alpha/3$ use the two fits and replace the third test in \eqref{eq:thresholds} by
+\[
+ \widehat K=I-\frac1{2m}\sum_{i<m}D_iD_i^\top\min(1,\sqrt m/\norm{D_i}^2),\qquad
+ \max_j\{\lambda_j(\widehat K)-\rho_j\}>
+ \frac{G_d+\sqrt{V_\rho G_d/\zeta}}{2\sqrt m},
+\]
+using descending eigenvalues and zero matrix for a zero increment. The null truncation bias in Frobenius norm is at most $G_d/(2\sqrt m)$. The squared centered Frobenius norm has expectation at most $V_\rho G_d/(4m)$ by \eqref{eq:row}. Weyl's inequality gives size. Also $\E\widehat K\succeq K$, and the local fluctuation has expected squared norm $O((1+\sqrt m\,t^2)/m)$ by the truncation argument in Appendix~\ref{app:tests}.
+
+If $m\eps^2\to\infty$ and misses persist, the far case is excluded. Locally every $\lambda_i(K)\le\rho_i+o(t^2)$. Since $K\succeq0$ and $\tr K^2\ge\sum_i\rho_i^2$, equality up to $o(t^2)$ holds for each eigenvalue. Expand $\tr K^l$ using \eqref{eq:W} for $1\le l\le\#\{\rho_i\}$. Thus $\sum_i\rho_i^{l-1}W_{t,ii}=o(1)$. Inverting the Vandermonde matrix on distinct values gives $\sum_{i\in G}W_{t,ii}=o(1)$ on each group $G$ of equal correlations. Weak lower semicontinuity and compactness give
+\[
+ \sum_{i\in G}\bkt{u_i}{(\rho_i I-\TT)u_i}\le0.
+\]
+Choose the largest correlation group containing a nonzero component of $u$. For any nonzero $u_{i,\mu}$ in it the sum constraint requires a second occupied component $j\ne i$ with nonzero coefficient in $\gamma=\mu+e_i$. Thus $\rho_j\le\rho_i$ and $\mu_j\ge1$. Since $|\mu|\ge2$, $\rho^\mu\le r\rho_i<\rho_i$. The displayed sum is strictly positive, a contradiction.
+\end{proof}
+
+A two-coordinate alternative with the identity on all other axes transfers the complete-path linear lower bound whenever a suitable pair exists, including in the Gaussian class under the strict inequality of Theorem~\ref{thm:strict}. This transfer does not establish a quadratic histogram lower bound. Extra coordinates can help align the records. In the reversal estimate, an anchor radius $\eta$ would give terms $n^{-1/2}\eta^{-d/2}$ and $n^{3/2}\eta^2$. Making both $o(n^{1/4})$ by these estimates alone would require $\eta\gg n^{-3/(2d)}$ and $\eta\ll n^{-5/8}$, which are incompatible for $d\ge3$.

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the preprint."
+title: "The Cost of Shuffling One Bit per Increment in a Gaussian Time Series"
+authors:
+  - family-names: Wang
+    given-names: Zhonghan
+    orcid: "https://orcid.org/0009-0005-0318-3804"
+version: "1.0.0"
+date-released: 2026-12-28
+url: "https://wangzhonghan311.github.io/research/one-bit-pairings/"
+repository-code: "https://github.com/Wangzhonghan311/one-bit-pairings"

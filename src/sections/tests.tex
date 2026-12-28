@@ -1,0 +1,102 @@
+\section{Tests, level and uniform power}
+\label{app:tests}
+
+\subsection{A spectrum-free level bound}
+Work under $H_0$ conditional on all probes. Rotate into the input basis in the proof. The standardized sum and change, denoted $U,V$, are independent standard Gaussian vectors. The left and right endpoints have coordinates $a_j U_j\pm b_j V_j$, with $a_j^2=(1+\rho_j)/2$, $b_j^2=(1-\rho_j)/2$ and positive square roots. Let $F_i$ be the same function of the edge and its independent coin at every time, with $\E[F_i\mid S_i]=0$, $\E F_i^2\le1$. After integrating out the coin, expand this function in the normalized product Hermite basis with coefficients $c_{\mu,\nu}$, so $c_{\mu,0}=0$ and $\sum |c_{\mu,\nu}|^2\le1$. The endpoint projections have coefficients
+\[
+ h_\gamma^\pm=\sum_{\nu\le\gamma,\ |\nu|>0}
+     \sqrt{\binom\gamma\nu}\,a^{\gamma-\nu}(\pm b)^\nu c_{\gamma-\nu,\nu}.
+\]
+This follows by expanding the generating function of the Hermite basis of each endpoint. For $\gamma\ne0$,
+\[
+ |h_\gamma^\pm|^2\le(1-a^{2\gamma})\sum_{\nu\le\gamma}|c_{\gamma-\nu,\nu}|^2,
+ \qquad 1-a^{2\gamma}\le 1-\rho^\gamma .
+\]
+At start-time lag $k\ge1$ the covariance equals $\sum_\gamma h_\gamma^- h_\gamma^+(\rho^\gamma)^{k-1}$, including the shared endpoint when $k=1$. Summing the absolute bounds over $k$ gives at most one. Therefore $\var(\bar F)\le3/m$.
+
+Apply this to $A_i(C_i-\E C_i)$, $C_i-\E C_i$ and $C_i^0-\E C_i^0$. The fitted function $c\mapsto c\exp(-z^2 c^2/2)$ is 1-Lipschitz on $[0,1]$ for the allowed $z$. Since $\bar A\le1$, both $\net Q$ and $\net R$ have null $L^2$ norm at most $2\sqrt{3/m}$. The union bound gives the claimed level of the paired rule. If the logger computes the four rounded means on site, the errors of $\net Q$ and $\net R$ are at most $3/m$ and $2/m$, respectively. With the proposed threshold increase the miss event only enlarges the required population tolerance by $6/m$.
+
+\subsection{A rule using the count}
+For three tests put $\zeta=\alpha/3$. Reject if any of
+\begin{align}
+ |\net R|&>\sqrt{12/(\zeta m)},\notag\\
+ |\net U|&>7\sqrt{V_\rho/(\zeta m)},\label{eq:thresholds}\\
+ \net H=2-\frac1{2m}\sum_{i<m}\min(\norm{D_i}^2,\sqrt m)-(r+s)
+   &>(16+\sqrt{8V_\rho/\zeta})/\sqrt m \notag
+\end{align}
+holds. For the faster count rate on the complement of the hard set and for Gaussian marginals use just the first two with $\zeta=\alpha/2$. The projection $\Pi_{[0,4]}$ is the Euclidean projection onto $0\preceq V\preceq4I$ in Frobenius norm. The function $G$ is 1-Lipschitz in its nonnegative variance argument for $|a|\le1$. Under the null $\E\norm{D_i}^4\le32$, since $\cov(D)\preceq2I$. Using \eqref{eq:row}, the second statistic has $L^2$ norm at most $(1+\sqrt{32})\sqrt{V_\rho/m}$. Truncation in the third adds bias at most $16/\sqrt m$, and the variance is at most $8V_\rho/m$. These and the paired-rule calculation prove the size bound.
+
+For local alternatives, $D_i=M D_i^0+t D_i^u$ with $D_i^0=Z_i-Z_{i+1}$ and $D_i^u=u_t(Z_i)-u_t(Z_{i+1})$. If $m^{-1/2}=o(t)$ then
+\begin{equation}
+             \widehat V_S=2(I+\Lambda)+o_{\PP}(t) .
+ \label{eq:plug}
+\end{equation}
+Indeed the centered empirical covariance of $D_i^0$ fluctuates by $O_{\PP}(m^{-1/2})$, and the empirical second moment of $t D_i^u$ is $O_{\PP}(t^2)$ by its mean trace. The cross term without $t$ has mean zero by orthogonality and Gaussian regression. Truncate $\norm{D_i^0}$ at $m^{1/4}$. The discarded part tends to zero in $L^1$ by Cauchy--Schwarz and the Gaussian tail. The retained product has second moment $O(\sqrt m)$, so its centered mean tends to zero in $L^2$ by \eqref{eq:row}. Projection cannot enlarge the error to the target. This proves \eqref{eq:plug} with no fourth moment assumption under the alternative.
+
+For the quadratic rate suppose $m\eps^2\to\infty$. Set $\lambda_1\ge\lambda_2$ to be the eigenvalues of $K$. We have $\lambda_1\le r$ and $\lambda_1^2+\lambda_2^2\ge r^2+s^2$. Hence
+\begin{equation}
+ H_*=\tr K-r-s\ge c_\rho(r-\lambda_1)\ge0 .
+ \label{eq:trace}
+\end{equation}
+Indeed the concave function $x+\sqrt{r^2+s^2-x^2}$ on $[\sqrt{(r^2+s^2)/2},r]$ lies above the chord between its endpoint values, with a strictly negative chord slope. Now $\E\widehat H\ge H_*$ and
+\[
+ \var(\widehat H)\le C_\rho(1+\sqrt m\,t^2)/m .
+\]
+To see the latter, use $\min(x+y,b)\le x+\min(y,b)$ on $2\norm{MD_i^0}^2+2t^2\norm{D_i^u}^2$, then $\min(y,\sqrt m)^2\le\sqrt m\,y$ and \eqref{eq:row}. Both the standard deviation and threshold are $o(t^2)$. A nonvanishing miss probability forces $H_*=o(t^2)$ on a corresponding subsequence. In \eqref{eq:W}, the spectral gap $r-s>0$ gives $\lambda_1=r+t^2 W_{t,11}+O(t^4)$ by the two-by-two eigenvalue formula. Therefore
+\[
+ o(1)=\bkt{u_{t,1}}{(rI-\TT)u_{t,1}}\ge (r-r^2)\norm{u_{t,1}}_2^2 .
+\]
+Thus $u_1=0$, and the sum identity in \eqref{eq:blind} then forces $u_2=0$, contradicting \eqref{eq:quad}.
+
+\paragraph{Uniformity.}
+If the worst miss probability failed to vanish along sequences with $m\eps^\kappa\to\infty$ for the asserted exponent $\kappa$, select encoders with misses bounded below. Pass to a subsequence with $\delta$ bounded below or $\delta\to0$. In the first case Lemma~\ref{lem:far} and \eqref{eq:row} give a contradiction. In the second, the paired calculation or \eqref{eq:plug} and the relevant local contradiction apply. In particular some finite constant multiple of $\eps^{-\kappa}$ suffices for any fixed miss target, since otherwise a violating sequence with divergent multiples could be chosen. This compactness argument does not give useful numerical constants for power.
+
+\subsection{Population control with slack in prediction}\label{app:pop}
+Write $U=(Y_0,Y_1)$, $V_U=\cov(U)$ and let $\nu$ be the law of $a v$ for a standard normal $a$ and independent $v$ uniform on the unit sphere in $\R^4$. Define
+\[
+ J_{\rm pair}=\int\left|\E e^{\ii\omega^\top U}
+     -\exp(-\omega^\top V_U\omega/2)\right|^2\dd\nu(\omega).
+\]
+The covariance uses the encoder's own $K$. For either discrepancy the first inequality of \eqref{eq:population} follows by coupling to an orthogonal encoder. In fact the singular values $\sigma_i$ of $M$ lie in $[0,1]$ and polar decomposition gives $O\in O(2)$ with $\E\norm{Y_0-OZ_0}^2=2\sum_i(1-\sigma_i)\le2\delta$. Under the coupling of pairs, Lipschitz bounds for the kernels, their products and the fit in $\net R$ give $|Q|+|R|\le C\sqrt\delta$. The covariance of the pair differs from the orthogonal one by at most $C\sqrt\delta$ in Frobenius norm by Cauchy--Schwarz. Thus the absolute characteristic-function residual is at most $C(\norm\omega+\norm\omega^2)\sqrt\delta$, square integrable in frequency.
+
+For the reverse inequality suppose a sequence with $\delta>0$ satisfies $D+(L-L_0)_+=o(\delta)$. If $\delta$ stays bounded below along a subsequence, the contradiction in Lemma~\ref{lem:far} is unchanged since the loss excess tends to zero. For $D_{\cA}$ the limiting residual $R$ would be nonzero almost everywhere, contrary to bounded convergence. For $J_{\rm pair}$ use the same weak limit and $K_n\to K_*$ from the lemma. Bounded convergence gives a zero limiting integral. The frequency law has full support, so continuity forces the limiting pair to be Gaussian and in particular its difference to be Gaussian, the excluded case.
+
+Otherwise $\delta=t^2\to0$. The $o(t^2)$ excess does not change \eqref{eq:quad}. Make the polar rotation, which preserves both discrepancies by isotropy. For $D_{\cA}=o(t^2)$, Fatou's lemma applied to $|Q/t|^2$ gives a zero mixed variation for almost every probe. The analytic and slot argument of Appendix~\ref{app:der} forces $u=0$. For $J_{\rm pair}=o(t^2)$, the covariance term has zero first variation by \eqref{eq:W}. The same Fatou argument at each fixed frequency gives zero first variation of the joint characteristic function $\nu$-almost everywhere and hence everywhere by continuity. In sum and change coordinates, after division by the null characteristic function, each homogeneous part in \eqref{eq:mixed} therefore vanishes, in particular its mixed part. This is the same contradiction. It proves \eqref{eq:population} without providing an explicit constant for the reverse inequality.
+
+\subsection{An adaptive upper bound on the null variance and the joint count}
+\label{app:joint}
+\begin{proof}[Proof of Proposition~\ref{prop:joint}]
+Use $\zeta=\alpha/3$. Write
+\[
+ \lambda_-=\lambda_{\min}(\overline{DD^\top}),\qquad
+ b_-=\min(1,\zeta\lambda_-/2),\qquad
+ \widehat V=1+2/b_-
+\]
+with infinite last value when $b_-=0$. Reject if $|\widehat R|>\sqrt{12/(\zeta m)}$ or the absolute value of the relevant residual, $\widehat U_\times$ for the modified bit or $\widehat U$ for the original, exceeds $7\sqrt{\widehat V/(\zeta m)}$.
+
+Under any null choose a unit eigenvector $e$ of $\cov(D)$ for the eigenvalue $2(1-r)$. It is needed only in the proof. The Rayleigh principle and Markov's inequality give
+\[
+ P_0(\widehat V<V_\rho)\le
+ P_0(e^\top\overline{DD^\top}e>2(1-r)/\zeta)\le\zeta ,
+ \qquad V_\rho=1+2/(1-r).
+\]
+Let $p_*=G(v^\top\cov(S)v,a)$. Conditional on the probes, $B_i-p_*C_i$ is centered under the null by independence of $S_i,D_i$. It has absolute value at most one. By \eqref{eq:row}, its average has $L^2$ norm at most $\sqrt{V_\rho/m}$. The replacement of $p_*$ by the fitted value costs at most $\sqrt{32V_\rho/m}$ in $L^2$ since $\bar C\le1$. The same bound for $\net U$ was shown above. Compare first against the deterministic threshold with $V_\rho$, then add the event $\widehat V<V_\rho$ and the rejection by $\widehat R$. This costs at most $3\zeta$ with no independence assumption on the random threshold.
+
+For power, Lemma~\ref{lem:far} still handles alternatives bounded away from linearity. In the local regime with $m\eps\to\infty$, the unprojected second moment estimate in the proof of \eqref{eq:plug} gives $\lambda_-\to 2(1-r)>0$ in probability. Thus the threshold is $o_{\PP}(t)$ for each fixed spectrum. This completes the adaptation for the original two-fit rule wherever its first-order argument applies.
+
+For the modified bit the population residual is
+\[
+ \E[AC]-G(v^\top\cov(S)v,a)\E C
+ =\cov(A,C)+\big[\E A-G(v^\top\cov(S)v,a)\big]\E C.
+\]
+Here the expectation is conditional on the probe, and $\E B=\E[AC]$ by the extra coin. The sample error is $o_{\PP}(t)$ by \eqref{eq:row} and \eqref{eq:plug}. A persistent miss forces the analytic first variation of this display to vanish identically. Set $w=0$ after that identity is established. The covariance is then identically zero and $C=f_z(0)>0$, so the derivative of the bracket vanishes for every $v,a$. The bracket itself is zero at the null. Returning to general $w,z$ leaves zero covariance variation, contradicting \eqref{eq:slots} and \eqref{eq:quad}. The uniform power argument above gives the asserted upper rate. The lower bound follows from the full path by data processing.
+\end{proof}
+
+\paragraph{A single probe check.}
+For the map W of Appendix~\ref{app:exp} before its final rotation take $v=(0,1/2)$, $a=1/2$, $w=(1/2,0)$, $z=0$, and set $q=(1+s)/2$, $b=(1-r)/2$. The sum and change kernel means both have zero derivative at $t=0$. In the representation by independent normals $U,V,X,Y$ there, the sum projection changes at velocity $-c_+[(1-b)\He_2(U)+b\He_2(X)]$, and the change projection at $\sqrt{(1-b)(1-q)}UY+\sqrt{bq}XV$. Averaging the product derivative and integrating by parts in $V$ and $X$ gives
+\[
+ \left.\partial_t \E B\right|_0
+ =(q-c_+b)\E f'_{1/2}(\sqrt q V)\,\E[\He_2(X) f_0(\sqrt b X)]
+ =-(q-c_+b)\frac{G(q,1/2)}{2(1+q)}\frac{b}{(1+b)^{3/2}}.
+\]
+The true variance used in the Gaussian fit has zero derivative here. At the experimental spectrum the displayed derivative is about $-0.0007944$. The supplementary quadrature check evaluates the population expression directly. A nonzero derivative at one probe is consistent with very low power at moderate path lengths.

@@ -1,0 +1,29 @@
+\section{Recovery at logarithmic precision}\label{app:recover}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lists}]
+The radius $\norm v$ is public. Normalize the direction before rounding so small radii do not make the grid expensive. The event $v=0$ has probability zero. For $m\ge3$ set
+\[
+ \lambda=\frac{1-r}{1+r},\qquad
+ \Delta=\frac{\alpha\sqrt\lambda}{1000(1+m)^5},\qquad
+ M_*=\sqrt{1000m/\alpha}.
+\]
+For $s_i=e^\top S_i$ outside $[-M_*,M_*]$ send an overflow symbol and reject. Otherwise send a grid point $\tilde s_i$ within $\Delta$ of $s_i$. This uses $O_{\rho,\alpha}(\log T)$ bits per edge. Write $d_i=e^\top D_i$. Use separate indices for the records in the two pools. Count matches
+\[
+  |\tilde s_i-\tilde s_j-d_k-d_l|\le4\Delta,
+  \qquad i\ne j,\quad k<l.
+\]
+Sum records are ordered in this test, change records are unordered and equal values retain distinct indices. At least $m-1$ matches are guaranteed whenever no symbol overflows. Reject if there are any more.
+
+For the analysis only, index both pools by the original time. For $i<j$,
+\[
+ S_i-S_j=D_i+2\sum_{i<b<j}D_b+D_j.
+\]
+The rows of the path incidence matrix are linearly independent. Thus the sole identities correspond to $j=i+1$ with change indices $\{i,i+1\}$. For $i>j$ the signs are reversed. Every false match requires a nonzero integer linear combination of the unrounded projected frames to lie within $8\Delta$ of zero. Under the null each such combination has Gaussian variance at least $\lambda$. Indeed the covariance of each scalar AR path dominates $\lambda I$ by the spectral density bound, and the unit projection after any rotation preserves the bound. A union bound and $\E_0 s_i^2\le4$ bound the null probability of overflow or an extra match by
+\[
+ \frac{16m^4\Delta}{\sqrt{2\pi\lambda}}+\frac{4m}{M_*^2}<\alpha/4.
+\]
+
+On every remaining path the true matches exhaust the list. They give a directed path through the sum records. Each two successive matches share exactly the intervening change record. This identifies the interior records, then the remaining change in each end match identifies the two end records. The argument is deterministic and applies to every alternative. Use the paired test at level $\alpha/2$, replacing $A_i$ by $f_a(\norm v\,\tilde s_i)$ and increasing the threshold by $2\Delta$. For the exact projection the deterministic score is the conditional mean of the original bit, so its target is identical and the second-moment bounds still apply. The coordinate Lipschitz constant of $f_a$ is at most one, hence the absolute change in $\net Q$ is at most $2\Delta$. Both error bounds follow by comparison to the unrounded statistic with true matches on the original path, without conditioning its distribution on recovery. For $m<3$ always accept.
+
+Sort the $\binom m2$ change sums with their index pairs. For each ordered difference of sum records, find both endpoints of its closed tolerance interval by binary search. Count the resulting range before enumerating it, rejecting as soon as the running count reaches $m$. At most $m-1$ matches need to be expanded. This gives the stated time and storage costs.
+\end{proof}

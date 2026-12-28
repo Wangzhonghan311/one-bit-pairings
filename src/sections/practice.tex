@@ -1,0 +1,51 @@
+\section{Precision can restore the matches}
+\label{sec:prec}
+Consider separate unordered lists of increments and projected sums. In the language of homomorphic sensing \citep{tsakiris,peng}, the linear measurements here are fixed by a path.
+
+\begin{proposition}[Two separate lists]\label{prop:lists}
+Let $e=v/\norm v$ and send the rounded projections $e^\top S_i$ in a separate list. Some choice of $O_{\rho,\alpha}(\log T)$ bits per projection suffices for the $\Theta(\eps^{-1})$ frame rate. Offline recovery and testing take $O(m^2\log m)$ time and $O(m^2)$ words under real comparisons.
+\end{proposition}
+
+Since $S_i-S_{i+1}=D_i+D_{i+1}$, ordered differences of projected sums must match a sorted list of pairwise sums of projected changes at least $m-1$ times. Reject on extra matches or overflow. Under the null a false match requires a nonzero Gaussian linear combination with integer coefficients to be small. Uniform nonsingularity of the path covariance allows a polynomial grid. The true matches alone order the sums into a directed path. Consecutive matches share one change, recovering the alignment (Appendix~\ref{app:recover}).
+
+\section{What happens at finite sample sizes?}
+\label{sec:exp}
+\begin{table}[t]
+\caption{Held-out rejection percentages on 3,200 paired paths. All scores use independent null calibration at a 5\% target. The alternative is the prespecified whitened example at 8,193 frames with $\delta=0.0006434$.}
+\label{tab:main}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Receiver and score & Null & Power\\
+\midrule
+Paired, four means & 4.31 & 4.53\\
+Count, three discrepancies & 5.00 & 5.41\\
+\midrule
+Changes only, directional & 4.38 & 11.25\\
+Count, directional & 4.53 & 11.47\\
+Paired, directional & 4.84 & 25.53\\
+Paired, deliberately mismatched & 5.97 & 9.13\\
+\midrule
+Ordered path, directional & 4.50 & 100.00\\
+Adjacent pairs, Mardia skewness & 4.88 & 6.84\\
+Single frames, Mardia skewness & 5.00 & 5.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The worst result.}
+At $(r,s)=(.99,.8)$ the explicit thresholds for $\cA$ and $\cB$ each produced zero rejections in 3,200 trials in every one of twelve alternative cells. Even after null calibration, the four means of \eqref{eq:stats} had only $4.53\%$ power at the primary setting, against $5.41\%$ for the three count-based discrepancies. An analytic bound derived after the experiment places the probability that either original rule rejects below $0.49\%$ on these alternatives at 8,193 frames (Appendix~\ref{app:cap}).
+
+\input{figures/gain}
+\paragraph{Design.}
+We fixed the hypotheses, statistics, random streams, sample sizes and contrasts before generating fresh synthetic paths. There were 32 development paths for implementation checks, 7,999 independent calibration paths and 3,200 test paths. Each test path supplied prefixes of 2,049 and 8,193 frames and shared randomness across methods. We used a whitened quadratic perturbation rotated to $L=L_0$ and a Gaussian-preserving flow at three amplitudes. The perturbation is an illustration of a difficult direction, with no global invertibility guarantee. Appendix~\ref{app:exp} gives the formulas and all cells.
+
+\paragraph{Does the match carry useful information?}
+To separate the observation from the particular test, we also specified scores targeting the quadratic direction. Both receivers estimate the axes from the changes and know the spectrum. The paired score adds one standardized covariance between the bit and a quadratic feature of the change. Table~\ref{tab:main} shows a paired power gain of 14.06 percentage points over the directional count score. The approximate $98\frac13\%$ bootstrap interval is $[11.81,16.25]$, resampling calibration and test paths separately with a three-comparison correction. Of the 3,200 paired paths, 572 were rejected only by the paired score and 122 only by the count score. The observed false-positive rates differ by $0.31$ points. An independent permutation of the bits removes the gain. The full-path score rejects on all 3,200 alternative paths at this setting.
+
+\section{Scope}
+At the weakest amplitude on the longer Gaussian paths, the gain is 13.59 points even though the minimax exponents agree (Figure~\ref{fig:power}). A finite power gap alone cannot diagnose a change of exponent. The theory concerns a fixed encoder and exact increments. It yields no training or real-video guarantee.
+
+Both loggers must access adjacent outputs together to compute sums. With both probes on site one can accumulate the cross moment, or use Proposition~\ref{prop:joint} to send one integer with the exact changes.
+
+It remains open which growing alphabet sizes permit a faster rate without the matches, and how robust the separation is to errors in the increments. Recovery uses exact additive identities. Common postprocessing of the increments preserves the bounded-histogram lower bound, but could affect the matching upper bound.

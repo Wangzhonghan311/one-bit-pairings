@@ -1,0 +1,94 @@
+\section{Complete-path bounds and the hard encoders}
+\label{app:field}
+
+\subsection{A change-of-variables estimate}
+For a coordinate with correlation $b\in(0,1)$ write $R_b=(b^{|i-j|})_{0\le i,j\le m}$. Its spectrum lies in $[(1-b)/(1+b),(1+b)/(1-b)]$ by the row sum bound applied to $R_b$ and its tridiagonal inverse. Equivalently the inverse quadratic form is $x_0^2+\sum_{i<m}(x_{i+1}-b x_i)^2/(1-b^2)$. Hence the precision $P$ of the full path and its covariance have uniformly bounded operator norms.
+
+For a smooth map $\id+u$ on each frame with $\norm{Du}_\infty\le1/2$ and at most polynomial growth, let $U=(u(Z_i))_{i=0}^m$. Change of variables gives
+\begin{align}
+ \KL(\mathcal L(Z+U)\Vert\mathcal L(Z))
+  &=\E\left[ Z^\top P U+\tfrac12 U^\top P U
+           -\sum_i\log\det(I+Du(Z_i))\right]\notag\\
+  &\le C(m+1)\E[\norm{u(Z_0)}^2+\norm{Du(Z_0)}_F^2].
+ \label{eq:kl}
+\end{align}
+In this display $Z$ is the stacked path. Gaussian integration by parts cancels $\E Z^\top P U$ with the sum of the expected traces. For a possibly nonsymmetric matrix $A$ with $\norm A_\op\le1/2$, the determinant remains positive along $I+xA$ for $0\le x\le1$. Integrating $\tr((I+xA)^{-1}A)$ gives $|\log\det(I+A)-\tr A|\le C\norm A_F^2$ by the resolvent identity. This proves \eqref{eq:kl}.
+
+\subsection{The complete-path rate}
+For general whitening take
+\[
+ h(x,y)=(x,\sqrt{1-\eps}\,y+\sqrt{\eps/2}(x^2-1)).
+\]
+It is whitened, $\delta=\eps$ and $K_{22}=s+\eps(r^2-s)>s$, with $K_{11}=r$. Conditional on the slow coordinate path, the fast coordinate path is shifted and rescaled Gaussian. Its mean vector has second moment matrix $\eps R_{r^2}$. The full KL to the identity null equals
+\[
+ \tfrac12[(m+1)(-\eps-\log(1-\eps))+\eps\tr(R_s^{-1}R_{r^2})]\le C(m+1)\eps .
+\]
+Pinsker's inequality and data processing show that no listed observation can achieve the error targets when $(m+1)\eps$ is small enough.
+
+For the Gaussian marginal promise, take $\HH_j(1)<0$ with $j$ even. Fix a smooth radial cutoff $\chi$, equal to one on the unit ball and zero outside the ball of radius two, taking values in $[0,1]$. As in the Gaussian-preserving construction of \citet{wang}, set
+\[
+ V_R(x,y)=\varphi(x,y)^{-1}(-\partial_y,\partial_x)
+   [\chi((x,y)/R)\varphi(x,y)\He_{j-1}(x)].
+\]
+Then $\divg(\varphi V_R)=0$. The field is even, centered by integration by parts, and orthogonal to linear functions. As $R\to\infty$ it converges in Gaussian $L^2$ to $w_{j,1}$, using $(\partial_x-x)\He_{j-1}=-\He_j$. For fixed large $R$ normalize to $\norm V_2=1$. By continuity of the quadratic form $\QQ(V)<0$. Its time-$\tau$ flow $\Phi_\tau$ preserves $\varphi$ by differentiating $\varphi(\Phi_\tau)\det D\Phi_\tau$. The flow is the identity off a compact set and $\Phi_\tau=\id+\tau V+O(\tau^2)$ uniformly with one derivative. Thus $M_\tau=I+O(\tau^2)$ and the residual off the linear functions is $\tau V+O_{L^2}(\tau^2)$. Using the row normalization from whitening and the fact that squared off-diagonal entries of $M_\tau$ are $O(\tau^4)$ gives
+\[
+ K_{ii}=\rho_i-\tau^2\bkt{V_i}{(\rho_i I-\TT)V_i}+O(|\tau|^3),\qquad
+ \delta=\tau^2+O(|\tau|^3),\quad L-L_0=2\tau^2\QQ(V)+O(|\tau|^3).
+\]
+Choose $\tau^2=3\eps/2$. For small $\eps$ the alternative is admissible with strict loss improvement. Equation~\eqref{eq:kl} yields KL at most $C(m+1)\eps$, completing Theorem~\ref{thm:strict}.
+
+\subsection{One construction on the closed hard set}
+\label{app:construct}
+
+Fix a witnessing even $j$. Choose a larger even $l$ with $r^l\le s$, so $\HH_l(c_+)>0$. Put
+\[
+ \lambda^2=\frac{-(j-1)!\HH_j(c_+)}{(l-1)!\HH_l(c_+)},\qquad
+ W_c=w_{j,c}+\lambda w_{l,c_+},\qquad
+ \kappa=\norm{W_{c_+}}_2^2,\quad t^2=\frac{3\eps}{2\kappa}.
+\]
+Use the nonnegative square roots. Here $\norm{w_{j,c}}_2^2=(j-1)!(1+jc^2)$ and cross terms between different degrees vanish. When $\HH_j(c_+)=0$, $\lambda=0$. Let
+\[
+ R=\sqrt{64\log(1/t)},\qquad V(z)=\chi(z/R)W_c(z),\qquad |c-c_+|\le t.
+\]
+For each fixed derivative order $a$, $|D^a V(z)|\le C_a(1+\norm z)^l$ with constants independent of $t,c$. For $a=0,1$,
+\begin{equation}
+ \left\|(1+\norm Z)^2 D^a(V-W_c)(Z)\right\|_2\le Ct^4.
+ \label{eq:tail}
+\end{equation}
+Indeed on $\norm z\ge R$ take $e^{-R^2/4}=t^{16}$ out of the squared Gaussian integral, leaving an integrable polynomial times a Gaussian. Set $\mu=\E V=O(t^4)$, $V^\circ=V-\mu$, $C=\E V^\circ(V^\circ)^\top$ and
+\[
+ g_\sigma(z)=z+\sigma V(z),\quad B=(I+t^2C)^{-1/2},\qquad h_t=B(g_t-t\mu).
+\]
+The family $g_\sigma$ for $|\sigma|\le t$ consists of smooth global diffeomorphisms by contraction, since $t\norm{DV}_\infty\le Ct(1+2R)^l=o(1)$. By evenness $\E VZ^\top=0$. Hence $h_t$ is exactly centered and whitened, $M=B$, and
+\[
+ K=B(\Lambda+t^2(\bkt{V_i^\circ}{\TT V_j^\circ})_{ij})B^\top,\qquad
+ \delta=t^2(\kappa+O(t)).
+\]
+Using $B=I-t^2 C/2+O(t^4)$, orthogonality of the two degrees, and \eqref{eq:tail}, uniformly over $c$,
+\begin{equation}
+ L-L_0=2t^2(j-1)!\left[\HH_j(c)-\HH_j(c_+)\right]+O(t^4).
+ \label{eq:match}
+\end{equation}
+Since $r^2-r^js>0$ we have $r^j>s$, so $\HH_j'(c_+)=2jc_+s(s-r^j)<0$. The signs in \eqref{eq:match} are opposite at $c=c_+\pm t$. A root exists by continuity. Choose one before observing the probe or path. This gives $L=L_0$, $\delta/\eps\to3/2$, and $\norm{Dh_t-I}_\infty\to0$. There is no assumption that $K=\Lambda$.
+
+We can remove the final affine normalization at small cost. Write $g_t^{-1}\circ h_t=\id+u$. The inverse Lipschitz constant is bounded, $\norm{g_t(z)}\le \norm z+o(1)$, and $t\norm\mu=O(t^5)$. Thus
+\[
+ \norm{u(z)}\le Ct^2(1+\norm z),\qquad
+ Du(z)=[Dg_t(z+u(z))]^{-1}\big(B Dg_t(z)-Dg_t(z+u(z))\big).
+\]
+Since $\norm{D^2g_t}_\infty=o(1)$ this gives $\norm{Du(z)}\le Ct^2(1+\norm z)$, and directly $\norm{Du}_\infty=o(1)$ from $Dg_t\to I$ uniformly. By invariance under inverse transformation and \eqref{eq:kl},
+\begin{equation}
+ \KL(\mathcal L(h_t(Z_{0:m}))\Vert\mathcal L(g_t(Z_{0:m})))\le C(m+1)t^4 .
+ \label{eq:affine}
+\end{equation}
+All subsequent comparisons with $\id$ will use the auxiliary map $g_t$, incurring $O(t^2\sqrt{m+1})$ total variation cost just once.
+
+\paragraph{A pure boundary example.}
+Set $r=2401/2500$, $a=16/25$, $b=129/200$, and $F_j(s)=\HH_j((1+s)/(1+r))$. Rational substitution gives $F_4(a)>0.00027$, $F_4(b)<-0.00016$, and on $[a,b]$,
+\[
+ F_4'(s)\le-r^4+\frac{4}{(1+r)^2}
+ [4b^3+3(2-r^4)b^2+2(1-2r^4)a-r^4]<-0.0608.
+\]
+Hence the zero $s_*$ in this interval is unique. For $j=2,6,8,10$ we have $r^j>b$ and
+$F_j(s)\ge r^2-r^j b-j((1+b)/(1+r))^2 b(r^j-a)>0.021$.
+For $j\ge12$ use $r^{12}<a$. Thus only the fourth degree witnesses hardness at this point. A proof confined to strictly negative costs would miss it.

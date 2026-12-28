@@ -1,0 +1,68 @@
+\section{Why a histogram can cost quadratically many frames}\label{sec:low}
+
+Let $\G_m$ consist of $Y_0,Y_m$ in that order and the multiset of all $m$ signed increments. Fix $J<\infty$. For a Markov kernel $B$ from sums to $J$ symbols, let $C_B$ be its count vector. The lower bound will follow from
+\begin{equation}
+ \sup_B \TV\big(\mathcal L_h(\G_m,C_B),
+                 \mathcal L_{\id}(\G_m,C_B)\big)\to0
+ \label{eq:tv}
+\end{equation}
+whenever $m\eps^2\to0$, with the \emph{same} admissible $h=h_\eps$ for all the kernels. We give a proof overview here. Appendices~\ref{app:field}--\ref{app:pois} provide the full argument.
+
+\subsection{A perturbation invisible to both margins}
+
+Choose a witnessing even $j$ and write
+\[
+ w_{j,c}(x,y)=(\He_{j-1}(x)y,-c\He_j(x)).
+\]
+At $c=c_+$ the first variation of the sum law vanishes by \eqref{eq:blind}. Evenness makes the first variation of the increment law vanish too. The quadratic cost of the field is $(j-1)!\HH_j(c_+)\le0$. Add a multiple of a higher even block of positive cost so that the combined cost is zero. At equality this multiple is simply zero.
+
+For an amplitude $t\asymp\sqrt\eps$, truncate the field smoothly at radius proportional to $\sqrt{\log(1/t)}$. The small family $|c-c_+|\le t$ lets us set $L=L_0$ after exact centering and whitening. Indeed $\HH_j'(c_+)<0$, so the variation in $L$ at the two ends of this interval is of order $t^3$ with opposite signs, dominating the $O(t^4)$ remainder. The density of one sum relative to the null differs from one by $O(t^2)$ in $L^2$, uniformly in this construction. The cost in full-path total variation of removing the final centering and whitening is $O(t^2\sqrt{m+1})$. For the proof we can therefore work with an auxiliary map
+\[
+                  g_t(y)=y+t V(y),\qquad V(-y)=V(y).
+\]
+We choose $V$ at the final $t$ and freeze it when taking derivatives in a separate parameter.
+
+\paragraph{Where the independent-row proof breaks.}
+For independent copies of an adjacent pair, the two marginal density bounds would give squared Hellinger error $O(mt^4)$ relative to independent null margins. The remaining effect of shuffling is controlled by the permutation likelihood formula of \citet[Theorem 1]{jiao} for fixed positive category probabilities (Appendix~\ref{app:iid}). Related tests study correlated databases and hidden linear dependencies \citep{elimelech,gong}. For our path the input rows to such a calculation share endpoints. Even after shuffling, $\sum_i D_i=Y_0-Y_m$. This identity rules out a total variation approximation by independent rows. Estimation from unlinked dependent data \citep{burman} also differs from testing against a perturbation of this entire unordered sample.
+
+\subsection{Controlling all the increments at once}
+\input{figures/orders}
+
+Write $P_t$ for the auxiliary path law and $P_0$ for the identity. The key bound, valid for $t^2\sqrt m$ small, is
+\begin{equation}
+ \left\|\frac{dP_t|_{\G_m}}{dP_0|_{\G_m}}-1\right\|_{2,0}
+ \le C a_m,\qquad a_m=t m^{1/6}+t^2\sqrt m .
+ \label{eq:lik}
+\end{equation}
+It also holds with one cut revealed and a separate bag of changes on each side. In the lower-bound regime both terms vanish. A direct Taylor expansion of the full-path likelihood would already fail when $mt^2$ is large.
+
+\paragraph{First derivative.}
+Let $S^f_{a:b}$ denote the sum of the forward transition scores at zero. Detailed balance permits a correction depending only on the two endpoints that makes each summand symmetric in its arguments. The corrected score is odd under simultaneous negation. These two symmetries suggest sending
+\[
+ Y_i\longmapsto Y_a+Y_b-Y_{a+b-i}\quad (a\le i\le b).
+\]
+This reverses the order of the changes within the interval and leaves $\G_m$ intact. When $Y_a+Y_b$ is small, the corrected score nearly changes sign.
+
+The challenge is to find enough such reversals while paying for the change of density. Take $a,b$ in two separated windows of size and separation comparable to $n$. Upweight pairs with $\norm{Y_a+Y_b}\le\eta$ by a factor of order $\eta^{-2}$. The root mean square cost of this reweighting is $O(1+n^{-1/2}\eta^{-1})$. A bounded correction for the exact density ratio leaves a term linear in $Y_a+Y_b$ and a remainder of order $n^{3/2}\eta^2(1+1/(n\eta))$. In the squared norm of the average linear term, integrate over one small ball after conditioning on four anchor values. Its constant part cancels by symmetry. At $\eta=n^{-2/3}$ the linear term is bounded and the other two costs are $O(n^{1/6})$. Summing over geometrically growing windows from the two ends yields
+\[
+ \norm{\E_0[S^f_{0:m}\mid\G_m]}_2\le C m^{1/6}.
+\]
+No regularity of the receiver's test is used.
+
+\paragraph{Beyond the first derivative.}
+With the starting density held fixed, split an interval in half. The projected likelihood minus one is the projection of the sum of the two child deviations and their product. Expand only the linear terms. Products within a level are orthogonal because the right child's deviation has conditional mean zero given its start. Controlling the left child at its \emph{end} requires a different argument. A weighted second-moment bound and reversibility handle the change in the stationary density. Summing the levels gives \eqref{eq:lik} without a logarithmic loss. This step explains why a small projected score at zero alone would be insufficient.
+
+\subsection{The counts and the increments jointly}
+
+First suppose all category probabilities stay positive in the limit. The one-cut version of \eqref{eq:lik} controls the changes in the first two moments of the count \emph{conditional on} $\G_m$. A block expansion then compares its characteristic functions at frequencies $x/\sqrt m$ in variation norm over the increment records. To reach total variation on the lattice we still need large frequencies. On a two-edge interval the middle value $b$ can be replaced by $a+c-b$ with the endpoints $a,c$ held fixed. This leaves the record unchanged and translates both sums by the same amount. We show that a nearly invariant count phase would make a single symbol's phase nearly constant, uniformly over kernels of nonvanishing category probabilities. Conditional on all two-edge records, the blocks are independent. Their characteristic functions multiply, giving Gaussian decay after discarding events of vanishing probability. Fourier inversion now controls the joint law.
+
+\paragraph{Why allowing the bins to change needs more.}
+A bin can move into a tail or shrink to a fine collection of intervals. The preceding lattice estimate need not be uniform as a category probability $p$ tends to zero. For such a category, let $N$ count its occurrences in $k$ consecutive edges. For $mp$ bounded below we prove, under either law,
+\begin{equation}
+ \lim_{k\to\infty}\limsup_{m\to\infty}
+ \frac{\E[(\E[N\mid\G_k])^2]}{kp}=0 .
+ \label{eq:rare}
+\end{equation}
+Given $\G_k$, draw two independent orders of the same increments. Different linear forms for the two sums give a negligible joint hit by Gaussian regression. Identical forms require both the same target increment and the same set of preceding increments. Reversals spanning the target give disjoint images of such orders (Figure~\ref{fig:reverse}). In a tail, even an adjacent swap typically increases the density by an exponential factor. This proves \eqref{eq:rare} by bounding the conditional probability of a collision.
+
+Conditional Poisson approximation then removes rare categories in decreasing order of probability. To keep the common counts in the comparison, couple the common and rare counts to conditionally independent copies within $k$-edge blocks. The total displacement of the common counts is $o_{\PP}(\sqrt m)$. Replace one half of the path at a time, using the other half to smooth that displacement. The distinction between two-edge information for smoothing and the coarser $k$-edge information for resampling is essential. For a shrinking ball of sums, insisting on an independent Poisson approximation given all two-edge records would cost at least $(1-e^{-1/4})/2$ in TV, regardless of path length (Appendix~\ref{app:pois}, even $m$). This proves \eqref{eq:tv}, even for moving bins.

@@ -1,0 +1,76 @@
+\section{Local directions and the spectral cutoff}
+\label{app:der}
+
+\subsection{Normalization and passage to the weak derivative}
+
+For $\delta\to0$, the singular values of $M$ tend to one since all are at most one and their squared sum tends to the dimension. Apply the left orthogonal factor in a polar decomposition in reverse to the output so that $M$ becomes positive symmetric. This rotates the probes without changing their joint law. From now on only $\norm K_F^2\ge\tr\Lambda^2$ is used in these coordinates. Linear projection then gives \eqref{eq:polar} with $u_t=(h-M\id)/t$. Pass to a subsequence where $u_t\rightharpoonup u$ and $C_t=\E u_tu_t^\top\to C$. We have $\tr C=1$ and $C\succeq\E uu^\top$ by lower semicontinuity. Let $D_t$ have entries $\bkt{u_{t,i}}{\TT u_{t,j}}$ in Gaussian $L^2$. Then
+\begin{equation}
+ K=M\Lambda M+t^2 D_t=\Lambda+t^2 W_t+O(t^4),\qquad
+ W_t=D_t-\tfrac12(C_t\Lambda+\Lambda C_t).
+ \label{eq:W}
+\end{equation}
+Compactness gives $D_t\to(\bkt{u_i}{\TT u_j})_{ij}$. Expanding the squared Frobenius norm yields
+$\sum_i\rho_i^2 C_{ii}-\sum_i\rho_i\bkt{u_i}{\TT u_i}\le0$.
+The unaccounted trace in $C$ costs at least $s^2(1-\norm u_2^2)$, proving \eqref{eq:quad}. The same proof uses the minimum correlation in higher dimension.
+
+For a kernel of one or two frames with bounded first and second derivatives, the quadratic Taylor remainder of its expectation is $O(t^2)$, since $\E\norm{Y-Z}^2=O(t^2)$. The part linear in $u_t$ converges after division by $t$ by weak convergence, conditioning the gradient on the corresponding frame. This holds for the shifted kernels, their products, and at any fixed frequency for characteristic functions. The limiting kernel derivatives are real analytic in all probe coordinates and shifts. On a sufficiently small complex neighborhood of any real parameter the integrand is bounded by a polynomial times $(1+\norm{u(Z_0)}+\norm{u(Z_1)})$ times an arbitrarily small positive quadratic exponential of the inputs. Cauchy--Schwarz gives a locally integrable majorant. All these arguments use $L^2$ only.
+
+In particular, if $m\eps\to\infty$, \eqref{eq:row} gives errors $o_{\PP}(t)$ for bounded averages on the alternatives. If a tested population statistic has a nontrivial first derivative, the zero set of this derivative has probe probability zero. For almost every fixed probe the miss probability at an $o(t)$ threshold tends to zero, and bounded convergence gives the same conclusion over the probe. For a test of several discrepancies, a nonvanishing miss probability thus forces every tested derivative to vanish identically. A plug-in estimate used below has error $o_{\PP}(t)$ uniformly over probes, so the argument also applies there.
+
+\subsection{Mixed terms and the paired bit}
+
+Expectations of $A$ and $AC$ equal those obtained by replacing the bit by its conditional success probability. Suppose the derivative of the population covariance vanishes. By analyticity it vanishes for every real pair of shifts. Take the Fourier transform in both shifts. The kernels and their first derivatives are integrable in the shifts, and the multiplying velocities have finite first moments. Fubini therefore applies. Dividing by the two nowhere-zero Gaussian factors, we obtain zero first variation of the joint characteristic function of the sum and difference minus the product of their marginal characteristic functions, at all frequencies.
+
+To expand this identity, let $x,y$ be the two vector frequencies and use $X=(I+\Lambda)x$, $U=(I-\Lambda)y$. The joint null characteristic function is
+$\chi_0=\exp(-x^\top(I+\Lambda)x-y^\top(I-\Lambda)y)$.
+For the first endpoint, Gaussian regression and the Hermite generating function yield
+\[
+ \frac{\E[u_i(Z_0)\exp(\ii x^\top S+\ii y^\top D)]}{\chi_0}
+  =\sum_{\ell\ge2}\ii^\ell P_{\ell,i}(X+U)
+\]
+at the identity encoder. The second endpoint has $X-U$. The series converge absolutely on compact sets by Cauchy--Schwarz and $\sum_\mu |z^\mu|^2/\mu!=e^{\norm z^2}$. Differentiation of the exponential supplies the factors $\ii(x+y)$ and $\ii(x-y)$. After division by $\chi_0$, the marginal product removes precisely the pure terms in \eqref{eq:mixed}.
+
+Fix a multi-index $\gamma$ with $|\gamma|=\ell+1\ge3$, and let
+\[
+ g_i=\frac{u_{i,\gamma-e_i}}{\sqrt{(\gamma-e_i)!}},
+ \quad a_i'=\frac1{1+\rho_i},\quad b_i'=\frac1{1-\rho_i},
+ \quad d_i=\frac{(b_i'-a_i')g_i}{\gamma_i}
+ \qquad(\gamma_i>0).
+\]
+Indices with $\gamma_i=0$ are omitted. The coefficient of $X^{\gamma-\nu}U^\nu$ in \eqref{eq:mixed}, divided by $2\binom\gamma\nu$ for $\nu\le\gamma$ and $|\nu|=2$, gives
+\begin{equation}
+ \sum_i a_i' g_i+\sum_i\nu_i d_i=0 .
+ \label{eq:slots}
+\end{equation}
+Indeed the $X_i$ and $U_i$ prefactors have relative binomial weights $1-\nu_i/\gamma_i$ and $\nu_i/\gamma_i$. List each coordinate $\gamma_i$ times. Pair any two distinct slots in turn with the same third slot and subtract the two equations. All $d_i$ have the same value $d_*$. Substitution gives
+\[
+ \left(2+\sum_i\frac{\gamma_i a_i'}{b_i'-a_i'}\right)d_*=0 .
+\]
+Every correlation is positive, so all $g_i=0$. This holds in every degree and contradicts $u\ne0$.
+
+\subsection{Marginal fits}
+\label{app:fits}
+
+For the sum fit, the comparison Gaussian has covariance $2(I+\Lambda)+O(t^2)$ by \eqref{eq:W}. A zero first derivative after fitting implies the first sum identity in \eqref{eq:blind}, by transforming in $a$ and keeping the pure $X$ terms above. For the difference fit the estimated variance requires more care. Write
+\[
+ F(z)=\E f_z(w^\top D),\qquad q_0=2w^\top(I-\Lambda)w,\qquad c_0=(1+q_0)^{-1/2}.
+\]
+A dot denotes the limiting first variation. The comparison function is $G(F(0)^{-2}-1,z)$. Taking the Fourier transform in $z$ of its derivative and dividing by the common kernel and Gaussian factors gives
+\begin{equation}
+ 2\sum_{\ell\ge3,\ \ell\ {\rm odd}}\ii^{\ell+1}\xi^{\ell+1}
+     w^\top P_\ell((I-\Lambda)w)
+ =\xi^2 c_0^{-3}\dot F(0) .
+ \label{eq:fit}
+\end{equation}
+Here the left side follows from \eqref{eq:mixed} with $x=0$ and $y=\xi w$, and the right side uses the derivative of $F(0)^{-2}-1$. The degrees do not intersect. This proves the second identity in \eqref{eq:blind}. On $x_1x_2\ne0$ and $r\ne s$ the two equations have independent rows for odd $\ell$. Polynomial continuation gives $P_\ell=0$ for those degrees. A standard Gaussian encoded marginal also imposes $x^\top P_\ell(x)=0$ by differentiating the single-frame characteristic function. Combined with the sum identity this forces $P_\ell=0$ at every degree in two dimensions.
+
+For even $\ell$, in a mixed group $\gamma=(p+1,q+1)$ the sum equation reads $g_1/(1+r)+g_2/(1+s)=0$. A group with only one occupied coordinate is zero. Thus the field on the mixed group is a scalar multiple of
+$(\He_p(x)\He_{q+1}(y),-c_+\He_{p+1}(x)\He_q(y))$.
+For multiplier one the cost divided by $p!q!$ equals
+\begin{equation}
+ (q+1)r(r-r^p s^{q+1})+(p+1)c_+^2s(s-r^{p+1}s^q).
+ \label{eq:cost}
+\end{equation}
+Both summands are positive for $q\ge1$. For $q=0$ this is $\HH_\ell(c_+)$. Different groups contribute additively by orthogonality. In the notation of \citet[Propositions 3--4 and Appendix B.5]{wang}, the weighted tower value is
+$Q_w(b^{(j)})=w_1(r^{j-1}s-r)/j+w_2(r^j-s)$.
+Accordingly $\HH_j(c)=-j Q_{(r,c^2s)}(b^{(j)})$. The choice of $c_+$ comes from the law of the sum. Ordinary Gaussian preservation would instead use $c=1$. If every even cost is positive, any nonzero limit has strictly positive total cost, contradicting \eqref{eq:quad}. This argument requires no uniform gap over spectra.

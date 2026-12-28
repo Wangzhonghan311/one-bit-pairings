@@ -1,0 +1,23 @@
+\subsection{Geometry and computation of the spectral boundary}
+\label{app:curve}
+Let $H_j(r,s)=\HH_j((1+s)/(1+r))$. The exact sign test can be implemented by finding the first even $j\ge2$ such that
+\begin{equation}
+ H_{j+2}-H_j
+ = 2 c_+^2s^2+s r^j\{(1-r^2)(1+j c_+^2)-2r^2 c_+^2\}\ge0 .
+ \label{eq:diff}
+\end{equation}
+The expression in braces is increasing in $j$. While negative, its product with $r^j$ is strictly increasing. Once nonnegative, the whole difference is positive. Thus this first $j$ minimizes $H_j$ over the even degrees. Doubling followed by bisection takes logarithmically many sign comparisons in the minimizing degree. This counts comparisons of exact real expressions and does not bound the precision required near a zero.
+
+\begin{proof}[Proof of Corollary~\ref{cor:curve}]
+For fixed $s\in(0,1)$ and $r\in(\sqrt s,1)$, write
+\[
+ \frac{H_j(r,s)}{r^2}=1-sr^{j-2}-
+ j s(1+s)^2\,\frac{r^{j-2}-s/r^2}{(1+r)^2}.
+\]
+For $j\ge4$ this decreases strictly, since $r^{j-2}/(1+r)^2$ increases and $s/[r^2(1+r)^2]$ decreases. For $j=2$ and $s\le1/3$ the cost is positive because $2c_+^2s(1-s/r^2)<1-s$. For $s>1/3$ the last fraction increases, by $s(1+2r)>r^3$. At $r=\sqrt s$ every cost is positive. At $r=1$ the continuous extension is $(1-s)(1-js(1+s)^2/4)$, strictly negative for some even $j$. Each degree thus gives at most one threshold. The least of the thresholds below one is attained, since locally below $r=1$ only finitely many degrees with $r^j>s$ can contribute. This also gives continuity in $s$ inside $(0,1)$. Indeed a strictly negative witness at some $r<1$ persists in a neighborhood, and on the resulting compact range the finitely many crossing functions are continuous by strict monotonicity.
+
+For $s\to0$, take $r=1-As$ with $A>0$ fixed and $x=js$. Since $xr^j\le x e^{-Ax}\le1/(Ae)$, all $H_j\ge r^2-s-c_+^2/(Ae)$, strictly positive eventually for $A>1/(4e)$. For $A<1/(4e)$ choose even $j$ with $js\to1/A$. Then $H_j\to1-1/(4Ae)<0$. This proves the first asymptotic. At $r=R(s)$ any witnessing $j$ satisfies $x\exp(-A_s x)\ge(r^2-s)/c_+^2$ where $A_s=(1-r)/s\to1/(4e)$. The right side tends to four, the limiting maximum on the left. Uniform tail decay and uniqueness of that maximum force $js\to4e$.
+
+For $s\to1$, put $r=1-A(1-s)$ with $0<A<1/2$. At degree two,
+$H_2=(4A-1)(1-s)+O((1-s)^2)$. For $A>1/4$ we also have $r^4<s$ eventually, excluding every higher degree. The two signs at degree two give the second asymptotic.
+\end{proof}

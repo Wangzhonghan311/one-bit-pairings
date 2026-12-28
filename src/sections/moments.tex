@@ -1,0 +1,68 @@
+\section{Conditional count moments and low frequencies}
+\label{app:mom}
+
+We now allow the marking kernel to depend on $(m,\eps)$. Condition on public randomness and fix an arbitrary sequence of kernels with a common finite alphabet bound $J$. The same kernel is used for every edge on a path. In this appendix encode any subset of the labels by unit coordinate vectors and all remaining labels by zero, writing $A_i$ for the vector. The constants are uniform in the kernel. We assume $m\to\infty$, $t^2\sqrt m\to0$, so $a_m=t m^{1/6}+t^2\sqrt m\to0$. For a unit vector $u$ and interval $I$ of $k$ edges put
+\[
+ X_I=\sum_{i\in I}u^\top(A_i-\mu_0),\quad \mu_0=\E_0 A_i,\qquad
+ M_I^z=\E_z[X_I\mid\G_I],\quad N_I^z=\E_z[X_I^2\mid\G_I],\qquad z=0,t ,
+\]
+where sums on intervals use the starting indices of their edges. The finite path laws are equivalent, so functions of the record may be compared under either law.
+
+\begin{lemma}\label{lem:cond}
+Uniformly for $k\le m$,
+\begin{equation}
+ \norm{M_I^t-M_I^0}_{2,t}\le C\sqrt k\, a_k^{1/3},\qquad
+ \norm{N_I^t-N_I^0}_{1,t}\le Ck\, a_k^{1/3}.
+ \label{eq:mom}
+\end{equation}
+\end{lemma}
+\begin{proof}
+First $\norm{X_I}_{8,z}\le C\sqrt k$. For a bounded, centered local function let $B_j$ sum the absolute product expectations over nondecreasing $j$-tuples of edge indices. Split at a largest gap $d$. The difference from the product of the two expectations is at most $C_j r^{(d-1)_+}$ by the interval covariance bound, using a constant for repetitions. The total error is at most $C_j k\sum_{d\ge0}(d+1)^{j-1}r^{(d-1)_+}$. The remaining sum is bounded by $\sum_{i=1}^{j-1}B_iB_{j-i}$. From $B_1=0$, induction gives $B_j\le C_j k^{\lfloor j/2\rfloor}$ for $2\le j\le8$. By \eqref{eq:pdrift} the mean shift of the sum under $P_t$ is $O(kt^2)\le C\sqrt k$, proving the assertion.
+
+Split $I$ into two children $J_1,J_2$. For $F$ measurable in both child records together, set
+$\Delta_I(F)=\E_t[F\mid\G_I]-\E_0[F\mid\G_I]$.
+If $R$ is their joint likelihood ratio, then
+\begin{align}
+ \norm{\Delta_I(F)}_{1,t}
+ &\le \E_0|(R-1)(F-\E_0[F\mid\G_I])|
+ \le C a_k\norm F_{2,0},\notag\\
+ \norm{\Delta_I(F)}_{2,t}&\le C a_k^{1/3}\norm F_{8,0} .
+ \label{eq:replace}
+\end{align}
+For the first line the denominator $\E_0[R\mid\G_I]$ from the conditional law cancels when integrating under $P_t$. Apply Lemma~\ref{lem:lik}. The $L^4(P_t)$ norm is at most $C\norm F_{8,0}$ by conditional contraction, Cauchy--Schwarz and $\norm R_{2,0}\le C$. Interpolating gives the second line.
+
+Given the two child records their interiors and marks are independent. With $\Delta M_I=M_I^t-M_I^0$ we have
+\[
+ \Delta M_I=\E_t[\Delta M_{J_1}+\Delta M_{J_2}\mid\G_I]+e_I,\qquad
+ e_I=\Delta_I(M_{J_1}^0+M_{J_2}^0),\qquad
+ \norm{e_I}_{2,t}\le C\sqrt k\,a_k^{1/3}.
+\]
+At leaves both endpoints are given, so the mark kernel is unchanged and the difference is zero. Use \eqref{eq:notnested} to expand recursively to the projection of the sum of the internal errors. Center each error under $P_t$. By \eqref{eq:row} the centered sum at depth $l$ has norm at most $C\sqrt k\,a_{\lceil k/2^l\rceil}^{1/3}$. These bounds sum to at most $C\sqrt k\,a_k^{1/3}$ by geometric decay. Pay the mean only at the root. It is
+$\E_t X_I-\E_t M_I^0=O(kt^2+\sqrt k\,a_k)$
+by \eqref{eq:pdrift} and the root likelihood bound, since $\E_0 M_I^0=0$. This proves the first estimate.
+
+For the second moment the recursion has the same two linear child terms, a cross term
+$2\E_t[M_{J_1}^t M_{J_2}^t-M_{J_1}^0 M_{J_2}^0\mid\G_I]$
+and the error
+$\Delta_I(N_{J_1}^0+N_{J_2}^0+2M_{J_1}^0 M_{J_2}^0)$.
+The first-moment result and Cauchy--Schwarz bound the cross term in $L^1(P_t)$ by $C k a_k^{1/3}$, using $\norm{M_{J_i}^0}_{2,t}\le C\sqrt k$ by change of measure. The error costs $Cka_k$ by \eqref{eq:replace}. The leaves again have zero difference. At each depth sum the bounds by interval length and then sum the resulting geometric series. This proves \eqref{eq:mom}.
+\end{proof}
+
+\paragraph{Low frequencies with the entire record retained.}
+Let $F=\sum_i A_i$ and define finite complex measures on the record space by
+\[
+ \nu_z(\theta)(B)=\E_z[\ind_{\{\G_m\in B\}}\exp(\ii\theta^\top(F-m\mu_0))],\qquad z=0,t .
+\]
+For complex measures let $\norm\cdot_{\rm var}$ denote the supremum of integrals in absolute value against complex functions of modulus at most one. For a difference of probability measures this is twice our TV distance. For each fixed vector $x$,
+\begin{equation}
+         \norm{\nu_t(x/\sqrt m)-\nu_0(x/\sqrt m)}_{\rm var}\longrightarrow0 .
+ \label{eq:low}
+\end{equation}
+To prove it, reveal records of $b$ consecutive segments with lengths differing by at most one, for a fixed integer $b$. The TV distance between the laws of these records is $O(t+b a_m)$. Start with the first marginal, then replace successive segment kernels in order. In a hybrid with a true prefix the next start is stationary under $P_t$, with density ratio at most two. The integrated conditional TV of a length $k$ segment given its start is thus bounded by $C A_k$ using the fixed-start ratio under the null. This argument uses a fixed number of segments.
+
+Given these records, segment contributions are conditionally independent. For $x\ne0$ take $u=x/\norm x$. Compare the products of the segment characteristic functions by telescoping. Expand each factor to second order and average its difference in absolute value over the $P_t$ records. By \eqref{eq:mom} it is at most
+\[
+ C\left(\norm x\sqrt{k/m}\,a_k^{1/3}+\norm x^2(k/m)a_k^{1/3}
+               +\norm x^3(k/m)^{3/2}\right).
+\]
+For the remainder on the null side use the sixth moment and the record likelihood in $L^2(P_0)$ to control its conditional third absolute moment averaged under $P_t$. The perturbed remainder follows directly from the moment bound. The comparison is uniform over tests of the records bounded by one. After forgetting the segmentation, first send $m\to\infty$ then $b\to\infty$, as the remaining bound is $C\norm x^3/\sqrt b$. At $x=0$ Lemma~\ref{lem:lik} suffices. This proves \eqref{eq:low}.

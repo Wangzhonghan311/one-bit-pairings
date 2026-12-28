@@ -1,0 +1,53 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.032\columnwidth,y=.52cm,font=\footnotesize]
+\definecolor{tealS}{RGB}{0,97,104}
+\definecolor{amberS}{RGB}{172,70,6}
+\fill[black!4] (-7,3.45) rectangle (20,6.53);
+\foreach \x in {0,5,10,15,20}{
+ \draw[black!23,thin] (\x,.35)--(\x,6.53);
+ \node[anchor=north] at (\x,.35) {\x};
+}
+\draw[black!75] (0,.35)--(0,6.53);
+\draw[black!60,thin] (0,.35)--(20,.35);
+\node at (10,-.77) {Power difference (percentage points)};
+\node[anchor=west] at (-6.8,5) {\textbf{W}};
+\node[anchor=west] at (-6.8,2) {\textbf{G}};
+\node[anchor=east] at (-.5,6) {$1/64$};
+\draw[amberS,line width=1.1pt] (1.468750,6.150)--(4.437500,6.150);
+\draw[amberS,fill=white,line width=.85pt] (2.875000,6.150) circle (1.75pt);
+\draw[tealS,line width=1.1pt] (11.812500,5.850)--(16.250000,5.850);
+\fill[tealS] (14.062500,5.850) ++(-1.75pt,-1.75pt) rectangle ++(3.5pt,3.5pt);
+\node[anchor=east] at (-.5,5) {$1/32$};
+\draw[amberS,line width=1.1pt] (7.593750,5.150)--(11.938281,5.150);
+\draw[amberS,fill=white,line width=.85pt] (9.781250,5.150) circle (1.75pt);
+\draw[tealS,line width=1.1pt] (12.843750,4.850)--(17.250000,4.850);
+\fill[tealS] (15.031250,4.850) ++(-1.75pt,-1.75pt) rectangle ++(3.5pt,3.5pt);
+\node[anchor=east] at (-.5,4) {$1/16$};
+\draw[amberS,line width=1.1pt] (1.375000,4.150)--(4.093750,4.150);
+\draw[amberS,fill=white,line width=.85pt] (2.687500,4.150) circle (1.75pt);
+\draw[tealS,line width=1.1pt] (0.000000,3.850)--(0.000000,3.850);
+\fill[tealS] (0.000000,3.850) ++(-1.75pt,-1.75pt) rectangle ++(3.5pt,3.5pt);
+\node[anchor=east] at (-.5,3) {$1/64$};
+\draw[amberS,line width=1.1pt] (1.218750,3.150)--(4.000000,3.150);
+\draw[amberS,fill=white,line width=.85pt] (2.500000,3.150) circle (1.75pt);
+\draw[tealS,line width=1.1pt] (11.687500,2.850)--(15.312500,2.850);
+\fill[tealS] (13.593750,2.850) ++(-1.75pt,-1.75pt) rectangle ++(3.5pt,3.5pt);
+\node[anchor=east] at (-.5,2) {$1/32$};
+\draw[amberS,line width=1.1pt] (7.218750,2.150)--(11.718750,2.150);
+\draw[amberS,fill=white,line width=.85pt] (9.468750,2.150) circle (1.75pt);
+\draw[tealS,line width=1.1pt] (13.593750,1.850)--(18.094531,1.850);
+\fill[tealS] (15.656250,1.850) ++(-1.75pt,-1.75pt) rectangle ++(3.5pt,3.5pt);
+\node[anchor=east] at (-.5,1) {$1/16$};
+\draw[amberS,line width=1.1pt] (1.625000,1.150)--(4.187500,1.150);
+\draw[amberS,fill=white,line width=.85pt] (2.843750,1.150) circle (1.75pt);
+\draw[tealS,line width=1.1pt] (-0.093750,0.850)--(0.000000,0.850);
+\fill[tealS] (-0.031250,0.850) ++(-1.75pt,-1.75pt) rectangle ++(3.5pt,3.5pt);
+\draw[amberS,fill=white,line width=.85pt] (-5.5,7.2) circle (1.75pt);
+\node[anchor=west] at (-5,7.2) {2,049 frames};
+\fill[tealS] (7.7,7.2) ++(-1.75pt,-1.75pt) rectangle ++(3.5pt,3.5pt);
+\node[anchor=west] at (8.2,7.2) {8,193 frames};
+\end{tikzpicture}
+\caption{Paired minus count power for the directional scores. Rows give the perturbation amplitude for the whitened (W) and Gaussian (G) maps. Bars are paired bootstrap intervals, adjusted to $98\frac13\%$ at the primary setting (W, $1/64$, longer path) and descriptive $95\%$ elsewhere. Power saturates at the largest amplitude on the longer paths.}
+\label{fig:power}
+\end{figure}

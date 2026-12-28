@@ -1,0 +1,37 @@
+\begin{figure}[t]
+\centering
+\input{figures/frontier}
+\begin{tikzpicture}[x=.82\columnwidth,y=3.35cm,font=\footnotesize]
+ \definecolor{deepteal}{RGB}{0,97,104}
+ \definecolor{orange}{RGB}{172,70,6}
+ \fill[deepteal!12] (0,1) -- plot coordinates {\frontiercurve} -- cycle;
+ \fill[black!10] (.9025,0) -- (1,0) -- (1,1) -- plot[domain=1:0,samples=45] ({(.95+.05*\x)^2},\x) -- cycle;
+ \foreach \u/\l in {0/.95,.2/.96,.4/.97,.6/.98,.8/.99,1/1}{
+   \draw[black!19,very thin] (0,\u)--(1,\u);
+   \node[anchor=east] at (0,\u) {\l};
+ }
+ \foreach \u/\l in {0/0,.2/.2,.4/.4,.6/.6,.8/.8,1/1}{
+   \draw[black!19,very thin] (\u,0)--(\u,1);
+   \node[anchor=north] at (\u,0) {\l};
+ }
+ \draw[black!70,thin] (0,1)--(0,0)--(1,0);
+ \draw[deepteal,line width=1.25pt] plot coordinates {\frontiercurve};
+ \draw[orange,dash pattern=on 3pt off 1.7pt,line width=.85pt] plot coordinates {\secondcurve};
+ \draw[black!72,dash pattern=on .8pt off 1.25pt,line width=.85pt] plot coordinates {\fourthcurve};
+ \fill[black] (.8,.8) circle (1.8pt);
+ \draw[black!70,thin] (.794,.81)--(.74,.90)--(.67,.90);
+ \node[anchor=east] at (.68,.90) {$\scriptstyle (.99,.8)$};
+ \node[anchor=west,deepteal] at (.257,.720) {$\Theta(\varepsilon^{-2})$};
+ \node[anchor=west] at (.035,.24) {$\Theta(\varepsilon^{-1})$};
+ \node[rotate=90] at (-.155,.50) {Slow correlation $r$};
+ \node at (.5,-.23) {Fast correlation $s$};
+ \draw[deepteal,line width=1.25pt] (.005,-.405)--(.095,-.405);
+ \node[anchor=west] at (.097,-.405) {All even};
+ \draw[orange,dash pattern=on 3pt off 1.7pt,line width=.85pt] (.40,-.405)--(.49,-.405);
+ \node[anchor=west] at (.492,-.405) {$j=2$};
+ \draw[black!72,dash pattern=on .8pt off 1.25pt,line width=.85pt] (.735,-.405)--(.825,-.405);
+ \node[anchor=west] at (.827,-.405) {$j=4$};
+\end{tikzpicture}
+\caption{Frame complexity of the count under whitening. The shaded upper region includes its lower boundary. Individual even degrees can miss much of this region. The dot marks the experimental spectrum $(r,s)$. Gray lies outside $s<r^2$.}
+\label{fig:phase}
+\end{figure}

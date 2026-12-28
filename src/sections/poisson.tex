@@ -1,0 +1,69 @@
+\section{Removing rare counts without losing the common counts}
+\label{app:pois}
+
+\subsection{Conditional Poisson approximation}
+Fix an even integer $k$. Divide the path into consecutive blocks of $k$ edges and an optional shorter tail. Let $\mathcal H_k$ be the collection of the separate endpoint and increment records, which determines $\G_m$. Given $\mathcal H_k$, the block interiors and their private coins are independent. With $p_j$ denoting the null probability of a remaining rare category, set $\Pi_m=\bigotimes_{j\ {\rm rare}}\operatorname{Pois}(mp_j)$. We prove for $z=0,t$ that
+\begin{equation}
+ \lim_{\substack{k\to\infty\\k\ {\rm even}}}\limsup_{m\to\infty}
+ \TV\big(\mathcal L_z(\mathcal H_k,R),\,\mathcal L_z(\mathcal H_k)\otimes\Pi_m\big)=0 .
+ \label{eq:pr}
+\end{equation}
+Process the rare categories in decreasing order of null probability, fixing the order on a subsequence. For the current category of probability $p$, write $N$ for its count in a block, $B$ for the vector of the still smaller, unprocessed counts there, and $G$ for the block record. The second moment of $M=\E_z[N\mid G,B]$ satisfies
+\begin{equation}
+ \lim_{k\to\infty}\limsup_{m\to\infty}\E_z M^2/(kp)=0
+ \label{eq:reveal}
+\end{equation}
+for full blocks. To verify it, on $B\ne0$ apply Jensen and use $k^2 P_z(N>0,B\ne0)=o(p)$ at fixed $k$ by Lemma~\ref{lem:rare}. On $B=0$ with $P_z(B=0\mid G)\ge1/2$ the integrated contribution is at most $2\E_z(\E_z[N\mid G])^2$. On the remaining event $E=\{B=0,P_z(B=0\mid G)<1/2\}$ use $N=\ind_{\{N>0\}}+(N-1)_+$. The contribution is at most
+\[
+ 2P_z(E)+2k^2 P_z(N\ge2)
+ \le 4\E_z[(\E_z[\norm B_1\mid G])^2]+o(p).
+\]
+Indeed $2P_z(E)\le P_z(P_z(B=0\mid G)<1/2)$, and on the latter event $\E_z[\norm B_1\mid G]>1/2$. Lemma~\ref{lem:rare} applies separately to the bounded number of remaining categories, each of probability at most $p$. Dividing by $kp$ gives \eqref{eq:reveal}. This last bound avoids a factor $k^2$ on the conditional moment of the other categories.
+
+Condition on all $G_\ell,B_\ell$ of the blocks. The variables $N_\ell$ are conditionally independent with means $M_\ell$. Set $\lambda=\sum_\ell M_\ell$. In the double limit of \eqref{eq:pr},
+\begin{equation}
+ \frac{\E_z|\lambda-mp|^2}{mp}\longrightarrow0,\qquad
+ \frac{\E_z\sum_\ell (M_\ell^2+N_\ell(N_\ell-1))}{mp}\longrightarrow0 .
+ \label{eq:psmall}
+\end{equation}
+For the variance of $\lambda$ use the interval bound \eqref{eq:row} under the actual law and \eqref{eq:reveal}. The squared bias divided by $mp$ is $O(mt^4)$ by \eqref{eq:pdrift}. The double-hit bound of Lemma~\ref{lem:rare} handles the factorial moments at each fixed $k$. A shorter tail costs $O_k(p)$ before dividing by $mp$.
+
+For clarity, the conditional Stein--Chen bound \citep{chen} for the TV distance of the sum to a Poisson variable of mean $\lambda>0$ is
+\begin{equation}
+  \lambda^{-1}\sum_\ell\{M_\ell^2+\E_z[N_\ell(N_\ell-1)\mid G_\ell,B_\ell]\}.
+ \label{eq:stein}
+\end{equation}
+Here is a direct verification. In $\lambda f(n+1)-nf(n)=\ind_A(n)-\pi(A)$ for the Poisson law $\pi$ let $P_n=\sum_{a\le n}\pi_a$. Then
+$\lambda f(n+1)=(\sum_{a\le n}\ind_A(a)\pi_a-P_n\pi(A))/\pi_n$.
+For $n\ge1$, the coefficients of $\ind_A(a)$ in $\lambda(f(n+1)-f(n))$ are nonpositive when $a\ne n$, since $(1-P_n)/\pi_n$ decreases and $P_n/\pi_n$ increases, by the termwise ratios. They sum to zero. At $a=n$ the coefficient is $1-P_n+\lambda P_{n-1}/n\le1$, using $\lambda P_{n-1}=\sum_{a\le n}a\pi_a$. Thus $\sup_{n\ge1}|\Delta f(n)|\le1/\lambda$. In both terms of the equation for the sum, subtract the contributions $M_\ell\E f(1+\sum_{b\ne\ell}N_b)$ under the conditional law. Independence and the difference bound give \eqref{eq:stein}.
+
+Since $mp$ is bounded below, \eqref{eq:psmall} makes $P_z(\lambda<mp/2)$ vanish in the double limit. Off that event, apply \eqref{eq:stein} and
+$\TV(\operatorname{Pois}(\lambda),\operatorname{Pois}(mp))\le|\sqrt\lambda-\sqrt{mp}|$, from the Poisson square-root affinity. Forget the individual $B_\ell$ while retaining their total. This removes the current category at vanishing TV cost, leaving the marginal law of the remaining categories with the records. Iterate a bounded number of times to obtain \eqref{eq:pr}.
+
+\paragraph{Why a fixed fine partition can fail.}
+It would be tempting to take $k=2$ directly in \eqref{eq:pr}. For even $m$ choose a centered ball of sums with null probability $1/(4m)$ and mark its indicator. Each two-edge record gives only four possible sums, from two edges in two orders. For scalar frames $a,b,c$ with correlation $\rho$, the reordered sums are $2a+c-b$ and $a+2c-b$. Their common variance is $6-6\rho+4\rho^2$, larger than $2+2\rho$ by $4(1-\rho)^2$. Since axes are independent, coupling with the same standard normals bounds their ball probabilities by $1/(4m)$ as well. The union bound gives probability at least $1/2$ that no possible sum on any piece hits the ball. This event is measurable in $\mathcal H_2$ and forces the actual count to be zero. An independent $\operatorname{Pois}(1/4)$ count would be positive on a fraction $1-e^{-1/4}$ of that event. Hence the TV distance at this resolution is at least $(1-e^{-1/4})/2$ for every even $m$.
+
+\subsection{Two halves and two different resolutions of the record}
+The two marginal conclusions \eqref{eq:common} and \eqref{eq:pr} do not by themselves give a joint one. Fix even $k$ and condition on $\mathcal H_k$. In each block couple $(F_\ell,R_\ell)$ to $(\widetilde F_\ell,R_\ell)$ whose two components have the product of the original conditional margins. Specifically, sample $R_\ell$ and maximally couple the corresponding conditional law of $F_\ell$ to its law given just the block record. Make the couplings independently across blocks. Then
+\[
+ P_z(F_\ell\ne\widetilde F_\ell\mid\mathcal H_k)
+ \le2P_z(R_\ell\ne0\mid\mathcal H_k),\qquad
+ \E_z[F_\ell-\widetilde F_\ell\mid\mathcal H_k]=0.
+\]
+The first inequality follows by separating the component $R_\ell=0$. Split at a full block boundary near the midpoint. For either half, conditional independence and centering give
+\[
+ \E_z\left\|\sum_{\ell\ {\rm in\ half}}(F_\ell-\widetilde F_\ell)\right\|^2
+ \le C_k m\sum_{j\ {\rm rare}}p_{z,j}=o(m).
+\]
+This calculation precedes conditioning on the rare counts. It implies the displacement is at most $\eta_m\sqrt m$ with probability tending to one for some deterministic $\eta_m\to0$.
+
+First replace the common counts of the left half. Given all block records, all block rare counts and the coupling on the left, the original common count on the right still has its conditional distribution given just the right block records and right rare counts. Use \eqref{eq:shift} for the right half to absorb the random displacement. This costs $o(1)$ in TV for the joint law of the total common count and the retained information, by the supremum inside the expectation. Next replace the right half and smooth by the new left half. Its conditional distribution given the block records ignores the rare counts and satisfies the other version of \eqref{eq:shift}. This also costs $o(1)$. The use of two-edge resolution is confined to proving smoothing. The resampling itself is conditional on the coarser $k$-edge records.
+
+Now $\widetilde F=\sum_\ell\widetilde F_\ell$ has the same conditional law as $F$ given $\mathcal H_k$ and is conditionally independent of $R$. Apply \eqref{eq:pr} and forget the subdivision. Since the result on the left below no longer depends on $k$, first sending $m\to\infty$ and then even $k\to\infty$ proves
+\[
+ \TV\big(\mathcal L_z(\G_m,F,R),\mathcal L_z(\G_m,F)\otimes\Pi_m\big)\to0 .
+\]
+The Poisson factor is the same under both laws. Combine with \eqref{eq:common}. With no rare categories use \eqref{eq:common} directly. With only the reference common category use \eqref{eq:pr} and Lemma~\ref{lem:lik}. The reference count is determined by the total and all other counts, after the negligible mergers described above.
+
+\paragraph{Completing the minimax lower bound.}
+Every sequence of kernels admits the above subsequences. A violation of uniform convergence would yield a sequence bounded away from zero, contradicting this argument. For a public probe, even one of varying law, condition first and bound by the same supremum. The records can be encoded by sorting the increments lexicographically, yielding a standard Borel space. TV between conditional laws is measurable since it is a supremum over a countable generating algebra dense under the sum of the two measures. If $m$ stays bounded, replacing the initial law and successive transitions using \eqref{eq:single} and stationarity bounds TV by $C(m+1)t$ before \eqref{eq:affine}. Restoring the whitening by \eqref{eq:affine} proves \eqref{eq:tv}. Any test meeting both error requirements needs TV at least $1-\alpha-\beta>0$. The absence of a uniform positive lower-bound constant would give a sequence with $m\eps^2\to0$ meeting them, a contradiction. This finishes Theorem~\ref{thm:main}.

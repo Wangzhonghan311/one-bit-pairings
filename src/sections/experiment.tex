@@ -1,0 +1,115 @@
+\section{Synthetic evaluation}\label{app:exp}
+
+\subsection{Two fixed encoders}
+Set $r=.99$, $s=.8$, $c=c_+=180/199$, and $t\in\{1/64,1/32,1/16\}$. The null draws a Haar orthogonal matrix independently for each path. Each alternative below uses a fixed map. No receiver observes the latent path, encoder, true axes, values of $L$ or $\delta$, or the parameters of the random scramble.
+
+\paragraph{W, a whitened polynomial.}
+Rotate the vector
+\[
+ \left(\frac{x+txy}{\sqrt{1+t^2}},\frac{y-ct\He_2(x)}{\sqrt{1+2c^2t^2}}\right)
+\]
+by the angle $\theta\in[0,\pi/4]$ defined by
+\[
+ k_1=\frac{r+t^2rs}{1+t^2},\qquad
+ k_2=\frac{s+2c^2t^2 r^2}{1+2c^2t^2},\qquad
+ \sin^2(2\theta)=\frac{2(k_1^2+k_2^2-r^2-s^2)}{(k_1-k_2)^2}.
+\]
+All three right sides for $\sin^2(2\theta)$ lie strictly between zero and one by rational substitution. Hermite orthogonality gives whitening, pre-rotation lag matrix $\diag(k_1,k_2)$, and $\delta=2-(1+t^2)^{-1}-(1+2c^2t^2)^{-1}$. Rotating reduces the squared diagonal sum by $(k_1-k_2)^2\sin^2(2\theta)/2$, yielding $L=L_0$. The unrotated first coordinate is a Gaussian scale mixture with fourth moment greater than three. The rotation preserves non-Gaussianity of the joint vector.
+
+\paragraph{G, a Gaussian-preserving flow.}
+Take the time-$t$ flow $\Phi_t$ of $V=(xy,1-x^2)$. Along a trajectory the derivative of squared radius is $2y$, so the radius grows at speed at most one in either time direction. The flow is global and $\divg(\varphi V)=0$ implies exact Gaussian preservation. Parity in $x$ makes $M$ and $K$ diagonal. With $\mathcal D=V^\top\nabla$ and $f$ equal to either coordinate function, the integral remainder and measure preservation give
+\begin{equation}
+ \left\|f\circ\Phi_t-\sum_{j<n}t^j\mathcal D^j f/j!\right\|_2
+ \le e_f=|t|^n\norm{\mathcal D^n f}_2/n!.
+ \label{eq:flowerr}
+\end{equation}
+A linear coefficient has error at most $e_f$ and a lag inner product has error at most $e_f(2+e_f)$. The accompanying code uses rational Hermite coefficients and upward rounding for square roots at $n=24$ to certify $\delta\ge2t^2$ and $L<L_0$. In increasing amplitude order, W has $\delta$ approximately $.0006434,.0025710,.0102423$, and G has $.0007322,.0029268,.0116731$. Thus the two arms share amplitude, with distinct errors.
+
+The simulation uses double precision and the degree-23 time expansion for G. Sharing the uniform coins, the union bound for changing any bit by the expansion alone is $2m(e_x+e_y)<6.03\cdot10^{-14}$ at the longest length. This uses the Lipschitz property of the success probability. It excludes floating-point error and gives no TV guarantee for observers of exact changes. Development checks included direct integration, inverse flow, a higher-order expansion, score derivatives, and wrong-sign controls.
+
+\subsection{Statistics for the same paths}
+Table~\ref{tab:all} uses the method names in the accompanying code. The directional scores use the same $c$ in both arms. For methods requiring axes, sort eigenvectors of $\overline{DD^\top}$ by increasing eigenvalue and express observations and probe coordinates in that basis. All final scores are invariant to independent sign choices of the eigenvectors. The use of single-edge variances to scale features below makes no assertion that the edges are independent.
+
+\paragraph{Ordered path.}
+For output coordinate columns $u,v'$ in the estimated basis let $P_\rho$ be the inverse of the scalar stationary AR covariance on all $m+1$ vertices. FullScore is
+\[
+ \left|\sum_{i=0}^m
+    \{u_i v'_i(P_r u)_i-c(u_i^2-1)(P_s v')_i-v'_i\}\right|.
+\]
+At fixed axes this is the absolute Gaussian pushforward score in the direction $(xy,-c\He_2(x))$. FullSkew and FrameSkew are Mardia skewness \citep{mardia}, the squared Frobenius norm of the empirical third moment tensor after centering and whitening all adjacent pairs or all single frames, respectively. The single-frame statistic still uses a dependent sample.
+
+\paragraph{Changes only.}
+Write $a_0=(1+r)/2$, $b=(1-r)/2$, $q=(1+s)/2$, $d=(1-s)/2$, $h=\sqrt{a_0 d/b}$, $k=-2c\sqrt{a_0 b/d}$. Standardize the two change coordinates by dividing by $2\sqrt b,2\sqrt d$ to get $X,Y$. Let
+\[
+ W_D=(q+h^2-1,k^2-2c^2,q,(h+k)^2),\qquad
+ F_D=(\He_2(X),\He_2(Y),\He_4(X),\He_2(X)\He_2(Y)).
+\]
+Dscore is $Z_D=\sqrt m\,W_D^\top\overline{F_D}/\sqrt{\sum_j W_{D,j}^2 v_j^*}$ with $v^*=(2,2,24,4)$. To see the choice, represent the two null frames as $(\sqrt{a_0}U\pm\sqrt b X,\sqrt q V\pm\sqrt d Y)$ with four independent standard normals. Before the rotation in W the standardized changes become
+\[
+ \left(\frac{X+t(\sqrt q VX+hUY)}{\sqrt{1+t^2}},
+       \frac{Y+tkUX}{\sqrt{1+2c^2t^2}}\right).
+\]
+The linear perturbation is conditionally centered given $X,Y$. For a smooth test function the second derivative of its expectation at zero has drift $(-X,-2c^2Y)$ and second derivative coefficients $qX^2+h^2Y^2,hkXY,k^2X^2$ in the two diagonal and shared off-diagonal positions. Gaussian integration by parts gives $W_D^\top F_D$. Deig uses the smallest eigenvalue of $\overline{DD^\top}$, Dtrace uses $\widehat H$ from \eqref{eq:thresholds}, Dkurt uses the absolute difference of Mardia kurtosis from eight, and DR uses $|\widehat R|$.
+
+\paragraph{Count.}
+B3 is the maximum of the three left sides of \eqref{eq:thresholds} divided by their respective cutoffs. For Bcount use $|Z_N|=|\bar A-p|/\sigma_N$. In estimated coordinates let
+\[
+ g=1+2\sum_j(1+\rho_j)v_j^2,\quad p=G(g-1,a),\quad
+ \gamma_l=\sum_j v_j^2(1+\rho_j)^2\rho_j^{l-1}.
+\]
+Here $v$ denotes the sum probe. With fixed null axes, $\gamma_l$ is the covariance of projected sums at lag $l\ge1$. Gaussian integration then gives
+\[
+ m\sigma_N^2=p(1-p)+2\sum_{l=1}^{m-1}(1-l/m)
+ \left\{(g^2-\gamma_l^2)^{-1/2}\exp[-a^2/(g+\gamma_l)]-p^2\right\}.
+\]
+The implementation omits terms with $r^{l-1}<10^{-12}$. Bmix is $\sqrt{(Z_D)_+^2+Z_N^2/4}$. The count receiver gets an integer, the scrambled changes and public probes.
+
+\paragraph{Paired bit.}
+A4 uses $\max(|\net Q|,|\net R|)$. For the directional comparison set
+\[
+ l_1=2(q-cb)v_2,\qquad l_2=2(\sqrt{bd}+\sqrt{a_0}(h+k))v_1,\qquad
+ F=l_1\He_2(X)+l_2XY,\qquad
+ Z_P=\frac{\sqrt m(\overline{AF}-\bar A\bar F)}{\sqrt{p(1-p)(2l_1^2+l_2^2)}} .
+\]
+In the unrotated W direction, differentiating the expectations of the bit times $(\He_2(X),XY,\He_2(Y))$ at zero in fixed axes gives $\E[f'_a(v^\top S)](2l_1,l_2,0)$. This follows by substituting the four independent normals above and integrating by parts in $U,V$. The three features have variances $(2,1,2)$ under the single-edge null. Apaired takes $|Z_P|$. Amix takes $\sqrt{\mathrm{Bmix}^2+Z_P^2}$ and Wrong uses the same formula after an additional independent permutation of the bits. The true and false pairings have the same count.
+
+\subsection{Calibration and paired comparison}
+Random streams use PCG64DXSM, indexed by split, block of paths and source of randomness. The private protocol and code were frozen in stages before calibration and testing. The supplement includes an English rendering of the design and a replay with the original random streams. Development used 32 paths. A finite-difference check initially exceeded tolerance and was verified by step refinement and extrapolation before calibration. We did not change the score or tolerance. At each length each method uses the 7,600th smallest of 7,999 independent null scores. Break ties by independent uniforms and reject strictly above the resulting joint threshold. Under exchangeability the marginal size averaged over calibration is $400/8000$ per comparison. Rotation invariance of the scores with the probes transformed jointly, and spherical probe laws, give the same null law for every fixed rotation. Realized size conditional on the calibration data varies. We do not combine methods into an omnibus decision.
+
+The 3,200 independent test paths each supply both lengths, all arms, probes, private uniforms and matched sources of permutation randomness. The primary setting was W at $1/64$ and $m=8192$. We required Amix to exceed Bmix, Dscore and Wrong each by at least five percentage points, with all three interval lower endpoints positive and all four empirical null rates between $3.5\%$ and $6.5\%$. Resample calibration and test paths independently with replacement 2,000 times, preserving each path's linked observations. Reselect each threshold on the resampled calibration data. The three primary percentile intervals have nominal coverage $98\frac13\%$ each for approximate Bonferroni control. Other intervals are descriptive at $95\%$. The supplementary tables also give Wilson intervals conditional on calibration.
+
+The respective counts of paths rejected only by Amix versus only by its comparator were $(572,122)$, $(573,116)$ and $(628,103)$. Differences in percentage points were $14.06$ $[11.81,16.25]$, $14.28$ $[11.90,16.42]$ and $16.41$ $[13.88,18.66]$. The three comparisons met the criterion. A4 minus B3 was $-0.88$ $[-2.41,0.41]$, and Amix trailed FullScore by $74.47$ $[72.78,76.47]$. The weakest Amix power was $10.31\%$ in G at $1/64$ and $m=2048$. At $1/16$ and $m=8192$ it missed one G path detected by Bmix. Zero-width bootstrap intervals at saturation cannot establish equivalence.
+\input{figures/complete}
+
+\subsection{A post hoc upper bound on power at the literal thresholds}\label{app:cap}
+This calculation concerns only the level thresholds in Section~\ref{sec:upper} and \eqref{eq:thresholds}, with $\alpha=.05$. It applies to the exact W and G maps at the specified amplitudes, independently of the Monte Carlo draws. It places no bound on the same scores after calibration.
+
+Write $d_i=w^\top D_i$, $q_D=\overline{\norm D^2}$, $b_D=\norm{Y_0-Y_m}/m$, $F(x)=x\exp(-z^2x^2/2)$, $h_i=e^{-d_i^2/2}$. For any bits and probes,
+\begin{align}
+ |\net Q|&\le \tfrac12 e^{-1/2}\sqrt{q_D},\notag\\
+ |\net R|&=|\bar C-F(\bar h)|\le e^{-1/2}b_D+q_D/\sqrt8+3q_D^2/16.
+ \label{eq:cap}
+\end{align}
+For the first inequality, empirical Cauchy--Schwarz gives the product of two standard deviations. The first is at most $1/2$. Bound the second by the root mean square distance from $e^{-z^2/2}$ using the $e^{-1/2}$ Lipschitz constant.
+
+For the second, take $N$ standard normal and $c_0=F'(1)=(1-z^2)e^{-z^2/2}=\E[N^2e^{-\ii zN}]$. For any real $d$,
+\[
+ e^{-(d-z)^2/2}-F(1)-ze^{-z^2/2}d-c_0(e^{-d^2/2}-1)
+ =\operatorname{Re}\E[(e^{-\ii zN}-c_0)(e^{\ii dN}-1-\ii dN)].
+\]
+Adding $(dN)^2/4$ to the second factor leaves the expectation unchanged. Since $|\sin y-y\cos y|\le y^2/2$ by integration,
+\[
+ \left|\frac{e^{\ii u}-1-\ii u}{u^2}+\frac14\right|^2
+ =\frac1{16}+\frac{[2\sin(u/2)-u\cos(u/2)]^2}{u^4}\le\frac18 .
+\]
+Under the probability weighted by $N^2$, the first factor has second moment $1-c_0^2\le1$, giving a bound $d^2/\sqrt8$. The average linear term uses $\bar d=w^\top(Y_0-Y_m)/m$. Also $1-\bar h\le q_D/2$ and $\sup_{[0,1]}|F''|\le3/2$. For the latter, at $u=|z|x\le1$ use $u(3-u^2)/(1+u^2/2)\le3/2$. After clearing the denominator, $2u^3+1.5u^2-6u+3=3/16-3v/8+v^2(6+2v)>0$ for $v=u-3/4\in[-3/4,1/4]$. Taylor's theorem now gives \eqref{eq:cap}.
+
+Use $(q_*,b_*)=(.80,.04)$ for $m=2048$ and $(.52,.01)$ for $m=8192$. On $q_D\le q_*$ and $b_D\le b_*$, the right sides for $|\net R|$ are at most $.42748$ and $.24085$, respectively, both below $\sqrt{480/m}$, as are the covariance bounds. The count threshold for $|\net R|$ is larger. Its other two thresholds exceed the respective maxima $1$ and $2-r-s=.21$. Hence any rejection requires $q_D>q_*$ or $b_D>b_*$.
+
+Take $P$ to be W before rotation or the time polynomial from \eqref{eq:flowerr} with $n=12$ for G. Use $e=0$ for W and $e=e_x^2+e_y^2$ at $n=12$ for G. Put $F_i^P=\norm{P(Z_i)-P(Z_{i+1})}^2$, $\mu=\E F_i^P$ and $H(x)=\E[F_i^P\mid Z_i=x]-\mu$. For W, undo the rotation before comparing increments. This preserves $q_D$. In these common coordinates the expected mean squared increment error is at most $4e$. Since $\sqrt{q_*-.002}+.001\le\sqrt{q_*}$, Markov's inequality bounds the error in replacing $q_D$ by $\overline{F^P}$ at the reduced threshold by $4\cdot10^6e$. Reversibility and symmetry of the edge function give $\cov(F_i^P,F_{i+j}^P)=\bkt H{\TT^{j-1}H}$ for $j\ge1$. All terms are nonnegative. Positivity of $\TT^m$ gives $\E\norm{Y_0-Y_m}^2\le4$. Thus, with the inverse taken on mean-zero polynomials,
+\[
+ V_P=\var(F_i^P)+2\bkt H{(I-\TT)^{-1}H},\qquad
+ \PP(\text{either rule rejects})\le
+ \frac{V_P}{m(q_*-.002-\mu)^2}+4\cdot10^6e+\frac4{m^2 b_*^2}.
+\]
+Here $q_*-.002>\mu$ throughout. The supplement computes the expression by rational Hermite expansion and independently by a polynomial solution to the Poisson equation. The largest upper bounds over all six alternatives are $0.1753\%$ and $0.4895\%$ for the shorter and longer paths. These upper bounds do not determine the ordering of the true powers.

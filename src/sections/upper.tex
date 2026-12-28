@@ -1,0 +1,89 @@
+\section{What the bit detects}\label{sec:upper}
+
+\subsection{The paired rule}
+
+Draw $(w,z)$ independently with the same law as $(v,a)$. Put $C_i=f_z(w^\top D_i)$ and $C_i^0=f_0(w^\top D_i)$. Bars denote averages over all $m$ edges. Compute
+\begin{align}
+ \net Q&=\overline{AC}-\bar A\bar C,\notag\\
+ \net R&=\bar C-\bar C^0\exp\big(-z^2(\bar C^0)^2/2\big).
+ \label{eq:stats}
+\end{align}
+Reject when $\max(|\net Q|,|\net R|)>\sqrt{24/(\alpha m)}$. The first statistic measures dependence of the sum and the change. Given the probe, its population target equals a covariance of two Gaussian kernel evaluations. This type of dependence witness is familiar from analytic kernel tests \citep{fsic}. Testing normality by independence of sums and differences also has a direct precedent for independent inputs \citep{dan}. Here the two inputs of a pair are correlated, adjacent pairs overlap and only one randomized bit of the sum is available.
+
+The second statistic fits a centered Gaussian to a projected change. Indeed, for $X\sim\N(0,q)$,
+\[
+ G(q,z)=\E f_z(X)=(1+q)^{-1/2}e^{-z^2/(2(1+q))}.
+\]
+Under the null the sum and the change are independent on each edge. Both population discrepancies vanish.
+
+Why can the threshold ignore the mixing time? Under the null, for any edge statistic $F_i$ with $\E[F_i\mid S_i]=0$ and $\E F_i^2\le1$, we prove $\var(\bar F)\le3/m$. In the Hermite expansion the projection of $F_i$ onto either endpoint loses a factor compensating for the long correlation time of that term. Apply the bound to $A_i(C_i-\E C_i)$ and both centered kernels. Each statistic in \eqref{eq:stats} then has second moment at most $12/m$ (Appendix~\ref{app:tests}). The resulting power guarantee is for each fixed spectrum. Its constants need not be uniform as $r$ tends to one.
+
+Four running sums suffice if both probes are available on site. Rounding each summand down to the $1/m$ grid gives four integer totals at most $m^2$. Increasing the threshold by $3/m$ preserves size and rate. This $O(\log T)$ storage claim excludes the shared probes and the cost of evaluating the measurements. In particular, forming the fourth sum uses the pairing.
+
+\subsection{How prediction limits undetectable directions}
+
+Let $\TT$ be the Gaussian transition operator. Its eigenvalues on the normalized Hermite basis are $\rho^\mu=\prod_i\rho_i^{\mu_i}$. It is positive and compact. The proof treats alternatives far from the null and local alternatives separately.
+
+\paragraph{Far from linear recovery.}
+If $\delta$ stays bounded below, every sequence of alternatives has a subsequence along which the population version of $\net R$ tends to a nonzero limit for almost every probe. The subtlety is that whitening need not survive a weak limit. We retain the joint law of $(Z,h(Z))$ and allow a randomized limiting kernel. Lagged covariances still converge by compactness of $\TT$. If the limiting difference were Gaussian, a conditional Gaussian decomposition and log-convexity would force $K=M\Lambda M^\top$ in the limit. This contradicts
+\begin{equation}
+ s^2\delta\le L-L_0+2r\tr(K-M\Lambda M^\top).
+ \label{eq:loss}
+\end{equation}
+Appendix~\ref{app:rigid} proves this implication using the localization argument of \citet{zheng}.
+
+\paragraph{Local alternatives.}
+Write $t=\sqrt\delta\to0$. After a rotation used only in the proof,
+\begin{equation}
+ Y=(I-t^2\E u_tu_t^\top)^{1/2}Z+t u_t(Z),
+ \label{eq:polar}
+\end{equation}
+where $u_t$ is orthogonal to constants and linear functions and $\norm{u_t}_2=1$. Extract a weak $L^2$ limit $u$. The prediction constraint implies
+\begin{align}
+ \QQ(u)+s^2(1-\norm u_2^2)&\le0,\label{eq:quad}\\
+ \QQ(u)&=\sum_{i,\mu}\rho_i(\rho_i-\rho^\mu)u_{i,\mu}^2 ,\notag
+\end{align}
+with normalized Hermite coefficients $u_{i,\mu}$. In particular $u\ne0$. Rotation is legitimate here because we first relax the coordinatewise promise to $\norm K_F^2\ge r^2+s^2$. The latter and the probe laws are rotation invariant.
+
+For a fixed probe, each population kernel statistic admits a first-order expansion along $u$. Bounded second derivatives suffice for the remainder. The first variation is real analytic in the probe. As $m\eps\to\infty$, sampling noise is $o_{\PP}(t)$. Thus persistent misses would force the first variation to vanish identically.
+
+To see what this means for $\net Q$, group the coefficients of degree $\ell$ into $P_{\ell,i}(x)=\sum_{|\mu|=\ell}u_{i,\mu}x^\mu/\sqrt{\mu!}$. Fourier transformation in the two kernel locations removes their Gaussian factors. For sum and change frequencies $x,y$, write $X=(I+\Lambda)x$ and $U=(I-\Lambda)y$. The mixed terms of
+\begin{equation}
+ (x+y)^\top P_\ell(X+U)+(x-y)^\top P_\ell(X-U)
+ \label{eq:mixed}
+\end{equation}
+must vanish. Just the terms quadratic in $U$ force $P_\ell=0$ for every $\ell\ge2$ (Appendix~\ref{app:der}). This contradicts \eqref{eq:quad} and proves the paired upper bound.
+
+\subsection{What remains after aggregation}
+
+For $\cB$ keep $\net R$ and compare the bit average to its Gaussian prediction
+\[
+ \net U=\bar A-G(v^\top\widehat V_S v,a),\qquad
+ \widehat V_S=\Pi_{[0,4]}(4I-\overline{DD^\top}).
+\]
+Here $\Pi$ clips eigenvalues. Whitening gives $\cov(S)=4I-\cov(D)$. Locally $\widehat V_S$ is accurate to $o_{\PP}(t)$ when $m\eps\to\infty$, even with only second moments. The Gaussian part of the cross term can be truncated while the pure residual costs $O_{\PP}(t^2)$.
+
+A first-order miss now gives two polynomial identities,
+\begin{align}
+ x^\top(I+\Lambda)^{-1}P_\ell(x)&=0 &&(\ell\ge2),\notag\\
+ x^\top(I-\Lambda)^{-1}P_\ell(x)&=0 &&(\ell\text{ odd}).
+ \label{eq:blind}
+\end{align}
+Together they eliminate every odd degree. The second identity alone does not suffice. For instance, the field $(\He_2(x)y,-\frac{1-s}{1-r}\He_3(x))$ gives no first-order change in the difference law. With a Gaussian marginal we also have $x^\top P_\ell(x)=0$ at \emph{all} degrees, which with the first identity eliminates every remaining direction.
+
+Without the marginal promise the even degrees are decisive. The first identity groups the remaining polynomials into Hermite directions indexed by $p,q\ge0$ with $p+q=\ell-1$,
+\[
+ (\He_p(x)\He_{q+1}(y),-c_+\He_{p+1}(x)\He_q(y)).
+\]
+These are orthogonal blocks for $\QQ$. The cost is positive if $q\ge1$, and is $(\ell-1)!\HH_\ell(c_+)$ if $q=0$. This is the weighted variation in \citet[Appendix B]{wang}, evaluated on the subspace consistent with \eqref{eq:blind}. Strict positivity on all even blocks contradicts \eqref{eq:quad}. Hence two marginal fits suffice on every spectrum outside the hard set.
+
+On the hard set add a one-sided test for an increase of $\tr K$ using a truncated mean of $\norm{D_i}^2$. The prediction constraint implies that a miss at resolution $o(t^2)$ forces the top eigenvalue of $K$ to be $r-o(t^2)$. The gap between $r$ and all nonlinear Hermite eigenvalues then kills $u_1$. The sum constraint kills $u_2$. This requires $m\eps^2\to\infty$. Appendix~\ref{app:tests} gives thresholds and the uniform risk argument. The complete-path lower bound of order $\eps^{-1}$ uses a small admixture of the centered square. In the Gaussian class we instead use a measure-preserving flow (Appendix~\ref{app:field}).
+
+\subsection{A population consequence}
+For a fixed probe let $Q,R$ be the population versions of \eqref{eq:stats}. Write $D_{\cA}=\E_{\rm probe}(Q^2+R^2)$. Also let $J_{\rm pair}$ measure the mean squared characteristic-function discrepancy of a full output pair from a Gaussian with its \emph{actual} covariance, at a uniform direction times an independent standard normal. For either $D=D_{\cA}$ or $D=J_{\rm pair}$, we obtain
+\begin{equation}
+ D\le C_\rho\delta,\qquad
+ \delta\le C_\rho\big[D+(L-L_0)_+\big].
+ \label{eq:population}
+\end{equation}
+Thus exact whitening, vanishing joint discrepancy and $\limsup L\le L_0$ force linear recovery even for a noninvertible encoder. The paired kernel measurements retain this conclusion. Appendix~\ref{app:pop} proves the bounds. Averaging over the probes in this population statement differs from the single random draw used by the test.

@@ -1,0 +1,76 @@
+\section{Rare symbols and collisions of reordered paths}
+\label{app:rare}
+
+A zero-probability class under $P_0$ also has zero probability under $P_t$ by absolute continuity. On a further subsequence assume every rare category with probability $p=p_0\to0$ satisfies either $mp\to0$ or $mp\ge c>0$. In the first case $mp_t\to0$ as well by \eqref{eq:pdrift}. Merge it into the reference category, with probability $o(1)$ of changing any observed count when the omitted entries are restored as zeros. For the remaining rare categories $t^4=o(p)$ and $p_t/p\to1$. The next argument applies even when $mp$ stays bounded away from both zero and infinity.
+
+\begin{lemma}[Predictability of a rare count]\label{lem:rare}
+For a remaining rare category, let $N$ denote its count on $k$ edges. Then \eqref{eq:rare} holds under $P_0$ and $P_t$, using its null probability $p$ in the denominator. For fixed $k$, the probability of hits at two distinct edges for any two categories of null probabilities at most $p$ is $o(p)$ under either law.
+\end{lemma}
+\begin{proof}
+We first work under $P_0$. Write $b(u)$ for the probability of the chosen category given the sum $u$. Thus $0\le b\le1$ and $\int b\phi_V=p$ where $\phi_V$ is the density of $\N(0,V)$, $V=2(I+\Lambda)$.
+
+\paragraph{The two orders.}
+Given $\G_k$, possible paths are determined by the first vertex and a permutation of the increments. Ties have probability zero. The map to the first vertex and ordered increments has unit absolute Jacobian. Sorting the increments measurably thus shows that the conditional probability of each path is proportional to its Gaussian path density $f$. Write $T_\pi$ for the linear map reordering the increments by $\pi$, fixing the first vertex and hence also the last. By taking two independent orders given the same record, the numerator in \eqref{eq:rare} is a sum, over $i,j<k$ and permutations $\pi$, of terms
+\begin{equation}
+ \int b(S_i(y))b(S_j(T_\pi y))
+       \frac{f(y)f(T_\pi y)}{\sum_\tau f(T_\tau y)}\dd y .
+ \label{eq:perm}
+\end{equation}
+The first order here is integrated in its original unconditional law.
+
+\paragraph{Distinct linear forms.}
+Let $U=S_i(y)$ and $U'=S_j(T_\pi y)$. If these linear forms differ, the term is $o(p)$ for fixed $k$. To prove this, bound the fraction by $\sqrt{f(y)f(T_\pi y)}$. With $P$ the precision of the segment, the quadratic form
+\begin{equation}
+ y^\top P y+(T_\pi y)^\top P(T_\pi y)-U^\top V^{-1}U-(U')^\top V^{-1}U'
+ \label{eq:pd}
+\end{equation}
+is positive definite. The path energy minus the marginal energy of its sum is nonnegative, with equality precisely at the Gaussian conditional mean path. In a coordinate of correlation $\rho$, the conditional mean has height $U/2$ at sites $i,i+1$ and falls by a factor $\rho$ per step on either side, using scalar notation. If both energies attained equality on a nonzero path, the two fixed endpoints in a nonzero coordinate would give
+$\rho^i U=\rho^j U'$ and $\rho^{k-1-i}U=\rho^{k-1-j}U'$.
+Thus $i=j$ and $U=U'$ in that coordinate. The signed increments of its conditional mean are all distinct, with one zero and two geometric sequences of opposite signs. Hence $\pi$ must be the identity, contradicting distinct forms. This proves the assertion without any uniform-in-$k$ eigenvalue gap.
+
+Both forms have coefficient $2I$ on the initial value in increment coordinates. Different scalar coefficient lists on the increments give joint full rank. Integrating out the remaining variables using \eqref{eq:pd}, the dominating density on $(u,u')$ is at most
+\[
+ C_{k,\pi}\sqrt{\phi_V(u)\phi_V(u')}\exp(-c_{k,\pi}(\norm u^2+\norm{u'}^2)).
+\]
+For every $c>0$, $\int b\sqrt{\phi_V}e^{-c\norm u^2}\dd u=o(\sqrt p)$. On a fixed ball it is at most a constant times $p$, and on its complement Cauchy--Schwarz gives $\sqrt p$ times a tail factor as small as desired. This proves the $o(p)$ claim. For $\pi=\id$, $i\ne j$, the same upper bound uses $f(y)$ itself and permits two different functions of means at most $p$. This proves the two-hit assertion under $P_0$.
+
+\paragraph{Identical linear forms.}
+For a given record label each distinct increment. Since
+\[
+ S_i=2Y_0-2\sum_{h<i}D_h-D_i ,
+\]
+two forms coincide exactly when both orders have the same position $i$, target label there, and set of preceding labels. For fixed $i$ partition the orders into these classes. The value of $S_i$ is constant within a class. Suppose a good subset of one class admits transformations such that the images over all good orders and all their chosen transformations are disjoint and the sum of image densities for each good order is at least $B_0$ times its own density. The conditional mass of the good subset of this class is at most $1/B_0$, by summing all image densities and dividing by the total over orders. Disjointness is needed only within each class.
+
+\emph{Large sums.} Fix $M$ large and consider $\norm{S_i}>M$ with $k\ge2$. Swap edge $i$ with the next one, or the preceding one at the last edge. This is injective. For the three involved frames $a,b',c'$ the log ratio of the transformed to original path density is
+\[
+              -(a+c')^\top W(a+c'-2b'),\qquad W=(I-\Lambda)[2(I+\Lambda)]^{-1}
+\]
+by the reversal formula. Given the first sum $u$, the conditional means are $u/2,u/2,\Lambda u/2$, reflected if conditioning on the second sum. At these means the log ratio equals $u^\top(I-\Lambda)^2u/8$. The residual linear term has standard deviation $O(\norm u)$ and the pure residual quadratic term has bounded first absolute moment. Thus uniformly in $\norm u>M$ the density gain is at least $\exp(c M^2)$ except on a conditional event of probability $O(M^{-2})$.
+
+\emph{Bounded sums.} Suppose $\norm{S_i}\le M$ and $2n\le i$, $i+2n\le k$, where $n\ge3$. Choose integer $a\in[i-2n,i-n]$ and $b'\in[i+n,i+2n]$ and reverse the increments on $[a,b')$. Within one class color the preceding labels P, the target E and the remaining labels Q. The resulting color string is
+\begin{equation}
+             \mathrm P^{a}\mathrm Q^{b'-i-1}\mathrm E\mathrm P^{i-a}\mathrm Q^{k-b'}.
+ \label{eq:color}
+\end{equation}
+Both inner runs are nonempty, as in Figure~\ref{fig:reverse}. The initial run and the position of E recover $a,b'$, then the inverse reversal recovers the original order. This proves the required disjointness.
+
+Conditional on $S_i=u$ in the ball, let $H_n$ count anchor pairs with $\norm{d}\le n^{-1/2}$, $d=Y_a+Y_{b'}$. We have $\E[H_n\mid u]\asymp_M n$ and $\var(H_n\mid u)\le C_M n$. Here are details of uniformity. Each success probability lies between $c_M/n$ and $C_M/n$. The conditional mean of $d$ is $(\Lambda^{i-a}+\Lambda^{b'-i-1})u/2$, of norm at most $r^{n-1}M$. A lower constant independent of $M$ at fixed $n$ would fail. For four distinct anchors the conditional covariance of their two success indicators is bounded in absolute value by
+\[
+ C_M n^{-2}(r^{|a-a'|}+r^{|b'-b''|}+r^{n-1}),
+\]
+where the other pair is $(a',b'')$. Indeed conditioning on $S_i$ changes the anchor covariance by $O(r^{2(n-1)})$. The joint covariance of the anchors and $S_i$ has uniform spectral bounds by disjoint coordinate supports and the path bounds. Its conditional covariance inherits such bounds. Interpolate the off-diagonal block between the two pairs to zero, keeping the conditional means fixed. This is a convex combination with the block diagonal covariance and retains both spectral bounds. Differentiating the joint density gives the off-diagonal norm times a Gaussian envelope, and integrating both balls costs $O(n^{-2})$, as in \eqref{eq:anc}. With one shared anchor the joint success probability is $O_M(n^{-2})$. Identical pairs cost $O_M(1/n)$. Summation proves the variance bound. Except with conditional probability $O_M(1/n)$, there are at least $c_M n$ successes, with a smaller $c_M$.
+
+Also require $\norm{\sum_{h=a}^{b'-1}(Y_h+Y_{h+1})}\le L\sqrt n$ for a fixed $L$. Given $S_i=u$ and $d$ in the respective balls, the conditional second moment of this sum is $O_M(n)$. Conditioning reduces its covariance, originally controlled by the row sum. Geometric summability controls the covariances with $S_i,d$. Their stacked covariance is at least $2(1-r)I_4/(1+r)$ by the disjoint vertex supports, giving the conditional mean bound. Therefore the expected number of lost successes is at most $C_M n/L^2$. By Markov's inequality, except with conditional probability $O_M(n^{-1}+L^{-2})$, at least $c_M n/2$ images remain. Each of their log density ratios is at least $-C(L+1)$ by the reversal formula. The conditional mass of good orders in any one such class is thus at most $C_M e^{C(L+1)}/n$.
+
+\paragraph{Summing the collision terms.}
+For the two conditional orders, bound the contribution when either order fails its good condition by twice the corresponding one-order error weighted by $b(S_i)^2$. This uses equality of $S_i$ on the class and exchangeability of the two orders. Since $b^2\le b$, the conditional failure bounds given $S_i$ cost at most $p$ times their uniform bounds. When both are good, apply the class mass bound to the second order and integrate the first. Thus for each interior $i$ the total same-form contribution is at most
+\[
+ Cp\left(M^{-2}+e^{-cM^2}+C_M(n^{-1}+L^{-2})+C_M e^{C(L+1)}/n\right).
+\]
+The at most $4n+2$ boundary positions cost at most $p$ each. Take $n=\lfloor\sqrt k\rfloor$ for large $k$. With $M,L$ fixed take $m\to\infty$ first to eliminate the finitely many distinct-form terms at each $k$, then $k\to\infty$, then $L\to\infty$ and $M\to\infty$. This proves \eqref{eq:rare} at the null.
+
+\paragraph{Transfer to the alternative.}
+For fixed $k$ the numerator under either law equals
+$\sup_{0\le f(\G_k)\le k}\E_z[2 f N-f^2]$.
+Use the fixed-length relative density bound following \eqref{eq:single} on the nonnegative terms separately. The exceptional set costs $O(k^2)o(t^4)=o(p)$ for each fixed $k$. Thus the numerator under $P_t$ is at most $(1+o(1))^2/(1-o(1))$ times its null value plus $o(p)$, by rescaling the test function to $(1-\eta)f/(1+\eta)\in[0,k]$ when the ratio is within $\eta=o(1)$ of one on the retained event. The two-hit assertion transfers by the same truncation. This finishes the lemma.
+\end{proof}

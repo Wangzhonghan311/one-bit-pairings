@@ -1,0 +1,57 @@
+\section{From prediction to a signal in the increments}
+\label{app:rigid}
+
+\paragraph{Proof map.}
+Appendices~\ref{app:rigid}--\ref{app:tests} prove the upper bounds. Appendix~\ref{app:field} proves the lower bounds for the complete path and constructs the alternatives for the histogram lower bound. Appendices~\ref{app:bridge}--\ref{app:lik} control the likelihood after forgetting the order of all changes. Appendices~\ref{app:mom} and \ref{app:lat} add the common counts. Appendices~\ref{app:rare} and \ref{app:pois} handle rare categories and finish \eqref{eq:tv}. These last two appendices are unnecessary when the marking kernel is fixed and independent of the budget. In this case all nonempty categories have positive limiting probabilities after conditioning on a fixed probe, so one can integrate the common-category result over its fixed law. Appendices~\ref{app:recover} and \ref{app:dim} treat the other observation and higher dimensions.
+
+\subsection{Basic inequalities}
+We use the probabilists' Hermite polynomials, defined by $\exp(tx-t^2/2)=\sum_{j\ge0}\He_j(x)t^j/j!$. Multi-index products divided by $\sqrt{\mu!}$ give an orthonormal basis under the standard Gaussian density $\varphi$. Conditional expectation of the generating function gives the eigenvalues $\rho^\mu$ of $\TT f(z)=\E[f(Z_1)\mid Z_0=z]$. They are nonnegative, tend to zero with degree, and are bounded by $r$ off the constants. These facts hold for any fixed number of independent coordinates with positive correlations less than one.
+
+Given a public probe, the covariance of two centered functions of disjoint intervals, including their own independent randomization, is bounded in absolute value by the product of their $L^2$ norms times $r^g$, where $g$ is the distance in steps from the last vertex of the earlier interval to the first vertex of the later one. Indeed condition on the two facing vertices and apply the centered operator norm of $\TT^g$. At a shared vertex use Cauchy--Schwarz. For ordered intervals of at least one edge with disjoint interiors this yields
+\begin{equation}
+ \var\left(\sum_i F_i\right)\le V_\rho\sum_i\var(F_i),\qquad V_\rho=3+2r/(1-r).
+ \label{eq:row}
+\end{equation}
+The bound follows by summing $r^{(j-i-1)_+}$ for $j>i$ and using $2ab\le a^2+b^2$. It applies to single-edge functions and coordinatewise to matrices with the Frobenius norm. It is always applied conditional on any shared probe.
+
+Linear projection gives $MM^\top\preceq I$ and the residual $h(Z)-MZ$ is orthogonal to the linear subspace, which is invariant under $\TT$. Writing $K$ as a matrix of inner products with $\TT$ gives
+\[
+ 0\preceq M\Lambda M^\top\preceq K\preceq rI.
+\]
+In particular $K$ is symmetric, a consequence of reversibility. By Cauchy--Schwarz on each row,
+\[
+ \sum_i\left(\sum_j\rho_j M_{ij}^2\right)^2
+ \le \sum_{i,j}\rho_j^2 M_{ij}^2
+ \le\sum_j\rho_j^2-s^2(2-\norm M_F^2).
+\]
+The difference of squared diagonal entries costs at most $2r$ times the corresponding diagonal difference. This proves \eqref{eq:loss}. For a spectrum of dimension $d$, replace $2$ by $d$ and $s$ by the minimum correlation.
+
+\subsection{A weak limit may lose variance}
+
+\begin{lemma}\label{lem:far}
+Along any sequence satisfying $L\le L_0$ and $\inf\delta>0$, there is a subsequence along which the population version of $\net R$ has a nonzero limit for almost every $(w,z)$.
+\end{lemma}
+\begin{proof}
+The single-frame joint laws of $(Z,h_n(Z))$ are tight by the second moments. Pass to a weak limit $\varphi(x)\dd x\,\kappa_x(\dd y)$ with conditional mean $b(x)$ and output second moment matrix bounded above by $I$. The means still vanish by uniform integrability of first moments. The two-frame limit is obtained by taking a Gaussian input pair and sampling the two outputs independently from $\kappa$ conditional on that pair. To see this, multiply two independent single-frame couplings by the density of the correlated Gaussian inputs relative to independent inputs. Truncate this continuous density at a finite level and then remove the truncation. Its discarded mass is independent of $n$ since the input law is fixed.
+
+Moreover $h_n\rightharpoonup b$ in Gaussian $L^2$. Test first against bounded continuous functions, using uniform integrability, then use density and the uniform norm bound. Consequently $M_n\to M_*=\E[Y Z^\top]$ and $K_n\to K_*=\E[Y Y'^\top]$ in this kernel experiment. The latter uses compactness of $\TT$ on the two conditional means. We have not assumed uniform integrability of squared outputs.
+
+Suppose the limiting difference were Gaussian. Introduce a common standard Gaussian vector $G$ and, conditional on it, take the inputs independently with law $\N(\sqrt\Lambda G,I-\Lambda)$. Apply the kernels independently. For a nonzero-variance output coordinate normalized to have variance one, write $X,X'$ for its two copies. Then $q=1-\E XX'\ge1-r>0$, by applying the centered operator bound to $\E[X\mid Z]$. Thus $(X-X')/\sqrt{2q}$ is standard normal.
+
+We detail the localization step of \citet[Corollary 2.3 and Lemma 3.4]{zheng}. Restrict this last difference to an arbitrary event in $\sigma(G)$, obtaining a subprobability with density bounded by the standard normal density. Its characteristic function is the integral over that event of a squared modulus. It lies between zero and $\exp(-u^2/2)$, the transform of the full measure. The critical Hardy uncertainty theorem \citep[Theorem 22]{tao} implies the subprobability is proportional to the standard Gaussian. The integrable Fourier bound supplies a continuous density version if needed. It follows, using a countable dense set of frequencies, that the conditional difference law is constant almost surely. The normal decomposition theorem of \citet{cramer} applied conditionally shows that $X$ given $G=g$ is Gaussian with variance $q$ and some mean $m(g)$.
+
+It remains to rule out nonlinear conditional means. Let $D_*=I-\Lambda$, $A_*=\sqrt\Lambda D_*^{-1}\sqrt\Lambda$. The density of $\N(\sqrt\Lambda g,D_*)$ relative to $\N(0,I)$ is bounded uniformly in the input variable when $g$ stays in a compact set, since all correlations are positive. Conditional first moments and characteristic functions therefore have continuous versions by dominated convergence. The stated conditional Gaussian law holds for every real $g$ for this kernel version. For every real $b_0$, completing the square gives
+\begin{equation}
+ e^{g^\top A_*g/2+b_0m(g)+q b_0^2/2}
+ =\int e^{g^\top\sqrt\Lambda D_*^{-1}x}
+     \E[e^{b_0X}\mid Z=x]\dd\N(0,D_*)(x).
+ \label{eq:lap}
+\end{equation}
+The right side is a Laplace transform of a positive measure. Its logarithm is convex in $g$. The convexity inequality holds for arbitrarily large $b_0$ of both signs, forcing the Jensen gap of $m$ to vanish. Hence $m$ is affine and, by centering, linear. A zero-variance coordinate is zero. Restoring all scales and regressing $G$ onto $Z$ now gives
+\[
+ \E[Y\mid G]=M_*\sqrt\Lambda G,\qquad K_*=M_*\Lambda M_*^\top.
+\]
+This contradicts \eqref{eq:loss} along the original sequence. Notice that only a Gaussian difference in the limiting kernel experiment was hypothesized.
+
+Finally, a non-Gaussian vector has Gaussian projections on a Lebesgue null set of directions in this setting \citep[see also Theorem 3.2 of][]{cuesta}. Indeed a positive-measure set would contain a basis. H\"older then gives all linear exponential moments, making the characteristic function real analytic. Equality with the matching Gaussian on a positive-measure set would give equality everywhere. For a non-Gaussian projection, the shifted Gaussian convolution is entire in the shift, by domination on compact complex sets. If its residual vanished identically, the convolution would agree with that of a centered Gaussian of variance $(\E C^0)^{-2}-1$. The Fourier transform of the smoothing kernel has no zeros, a contradiction. Its zeros therefore have measure zero in the shift. Weak convergence of bounded kernels and Fubini finish the proof.
+\end{proof}

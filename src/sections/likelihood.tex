@@ -1,0 +1,86 @@
+\section{From the score to a likelihood bound at nonzero amplitude}
+\label{app:lik}
+
+For an interval $I=[a,b]$ let $\G_I$ include its labeled endpoints and its bag of $b-a$ increments. Set
+\[
+ L_I=\E_0\left[\prod_{i=a}^{b-1} l_t(Y_i,Y_{i+1})\ \middle|\ \G_I\right],
+ \qquad D_I^*=L_I-1 .
+\]
+Here $L_I$ is a likelihood ratio changing only the transitions and keeping the initial law fixed. The full ratio on this record is $\psi_t(Y_a)L_I$. These quantities are distinct from the prediction loss and the increments. Write $L_{[0,k]}$ for a segment of length $k$ and set
+\[
+ A_k=\norm{D_{[0,k]}^*}_{2,0},\quad
+ h_k(y)=\E_0[(D_{[0,k]}^*)^2\mid Y_0=y],\quad
+ W_0(y)=(1+\norm y^2)^q,\qquad q\ge\max(p,1)
+\]
+for a fixed integer $q$ and the polynomial exponent in \eqref{eq:lt}.
+
+\begin{lemma}[Endpoint control]\label{lem:endpoint}
+For all $k\ge1$ and sufficiently small $t$,
+\begin{align}
+ h_k(y)&\le C W_0(y)\big(t^2+\max_{0\le l<k} A_l^2\big),\label{eq:drift}\\
+ \E_0[(D_{[0,k]}^*)^2\mid Y_k=y]&\le C h_k(y)+Ct^2 W_0(y).\label{eq:reverse}
+\end{align}
+\end{lemma}
+\begin{proof}
+The ratio $L_{[0,k]}$ has conditional mean one given the starting point. Revealing the first edge and the remaining segment record generates the original record. The finer ratio is $l_t(Y_0,Y_1)L_{[1,k]}$. Conditional Jensen and the starting-point property give
+\[
+ h_k(y)\le b(y)+\int p_0(y,z)l_t(y,z)^2 h_{k-1}(z)\dd z .
+\]
+We have $h_0=0$, $h_1=b\le C_b t^2 W_0$ by \eqref{eq:single} and $(1+\norm y)^2\le2(1+\norm y^2)$. On any fixed ball $\norm y\le R_*$, $p_0(y,z)l_t(y,z)^2\le C_{R_*}\varphi(z)$. Indeed the log of $p_0(y,z)/\varphi(z)$ has a strictly negative quadratic part in $z$ since $s>0$, and \eqref{eq:log} adds at most linear growth.
+
+For the exterior write $z=\Lambda y+\zeta$ with $\zeta\sim\N(0,I-\Lambda^2)$. Then
+\[
+ \frac{\int p_0(y,z)l_t(y,z)^2 W_0(z)\dd z}{W_0(y)}
+ \le\E\left[e^{2C\eta_t(1+\norm\zeta)}
+ \left(\frac{1+(r\norm y+\norm\zeta)^2}{1+\norm y^2}\right)^q\right].
+\]
+Choose $\eta_0>0$ small with $r^{2q}\E e^{2C\eta_0(1+\norm\zeta)}<1$. Replacing $\eta_t$ by $\eta_0$ for small $t$, the integrand is bounded by $e^{2C\eta_0(1+\norm\zeta)}(2+2\norm\zeta^2)^q$. Dominated convergence as $\norm y\to\infty$ gives a fixed $R_*$ and a contraction factor $\theta<1$ on the exterior, independent of the expanding cutoff. Induction proves \eqref{eq:drift} using the interior bound $C_{R_*}(t^2+A_{k-1}^2)$ and choosing the induction constant at least $C_b/(1-\theta)$.
+
+Reversibility and the two visible endpoints give
+$L_{[0,k]}=\psi_t(Y_k)L_{[0,k]}^{\leftarrow}/\psi_t(Y_0)$, where the reverse record swaps the endpoints and negates the increments. The ratio of marginal factors is bounded, and its difference from one is bounded by $Ct((1+\norm{Y_k})^p+(1+\norm{Y_0})^p)$ by \eqref{eq:lt}. Given $Y_k=y$ the initial value under the null is Gaussian with mean $\Lambda^k y$ and covariance at most $I$. This proves \eqref{eq:reverse}. No mean-one assertion conditional on the final endpoint is used.
+\end{proof}
+
+\begin{lemma}[Unordered likelihood]\label{lem:lik}
+There are $c,C>0$ such that $t^2\sqrt m\le c$ implies $A_m\le C a_m$ and \eqref{eq:lik}. The full-ratio bound also holds when one deterministic cut and both subinterval records are revealed.
+\end{lemma}
+\begin{proof}
+Split $I$ at its midpoint into $J,K$ with lengths differing by at most one. The two records determine the parent record. By conditional independence given the midpoint and factorization of the transition ratio,
+\begin{equation}
+ D_I^*=\E_0[D_J^*+D_K^*+D_J^*D_K^*\mid\G_I].
+ \label{eq:recur}
+\end{equation}
+For any interior random variable $X$ of an interval $I$ inside the root and either path law,
+\begin{equation}
+ \E_z[X\mid\G_m]=\E_z[\E_z[X\mid\G_I]\mid\G_m],\qquad z=0,t .
+ \label{eq:notnested}
+\end{equation}
+Although the two records need not be nested, the record of $I$ together with the complete exterior determines $\G_m$. Given its two endpoints the interior is independent of the exterior. Conditioning first on this finer information proves the equality. It also holds for marks generated with fresh coins.
+
+Expand only the two linear terms in \eqref{eq:recur} recursively, using \eqref{eq:notnested}. Single-edge records reveal both endpoints. This gives the identity
+\begin{equation}
+ D_{[0,m]}^*=\E_0\left[
+ t S^f_{0:m}+
+ \sum_{i<m}(l_t(Y_i,Y_{i+1})-1-t s_f(Y_i,Y_{i+1}))+
+ \sum_{I\ {\rm internal}}D_{J(I)}^*D_{K(I)}^*
+ \ \middle|\ \G_m\right].
+ \label{eq:exact}
+\end{equation}
+The first projection costs $Ct m^{1/6}$ by Lemma~\ref{lem:score}. The second sum consists of martingale differences of norm at most $Ct^2$ by \eqref{eq:single}, so costs $Ct^2\sqrt m$.
+
+Each product in the last sum has mean zero given the past through the interval start, by conditioning through its midpoint. Products within a level are therefore orthogonal, including intervals that touch. For child lengths $j,k$, conditional independence and Lemma~\ref{lem:endpoint} give
+\begin{equation}
+ \norm{D_J^* D_K^*}_{2,0}^2
+ \le C\int (h_j(y)+t^2 W_0(y))h_k(y)\varphi(y)\dd y
+ \le C\big(t^2+\max_{l<\max(j,k)} A_l^2\big)^2 ,
+ \label{eq:prod}
+\end{equation}
+since $W_0$ is square integrable under $\varphi$.
+
+Assume inductively $A_l\le U t l^{1/6}+V_*t^2\sqrt l$ for $l<m$. At depth $d$ put $u=m/2^d$. A level with a split has $u>1$. Each child has length at most $\lceil\lceil u\rceil/2\rceil\le u$. The norm of this level is bounded by
+$C2^{d/2}(t^2+U^2t^2 u^{1/3}+V_*^2t^4 u)$.
+Summing over levels uses $\sum_d u^{-1/6}\le C$ and $\sum_d\sqrt u\le C\sqrt m$. Thus
+\[
+ A_m\le C_1 t m^{1/6}+C_2(1+U^2)t^2\sqrt m+C_3 V_*^2t^4 m .
+\]
+First choose $U\ge C_1$, then $V_*\ge2C_2(1+U^2)$ and finally $c\le1/(2C_3 V_*)$. Enlarge the constants for the length-one base case. The assumption $t^2\sqrt m\le c$ passes to all shorter intervals, closing the induction. The initial factor costs at most $2A_m+\norm{\psi_t-1}_{2,0}$ for the full deviation. For any one cut, the same \eqref{eq:prod} and the two child bounds apply to $\psi_t(Y_0)(1+D_J^*)(1+D_K^*)$. Their product term is $O(a_m^2)$ and $a_m$ is bounded in this regime. This proves both claims.
+\end{proof}
